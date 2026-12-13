@@ -15,7 +15,7 @@ npm ci && npm test && npm run fetch && npm run build   # output in dist/
 `SITE_URL` env sets canonical/feed URLs (default `https://pricing-watch.pages.dev`).
 
 ## Deploy (Cloudflare Pages, free) — needs a user login
-See [DEPLOY.md](DEPLOY.md). Docs: [MONETIZATION.md](MONETIZATION.md) (not active), [METRICS.md](METRICS.md).
+See [DEPLOY.md](DEPLOY.md). Docs: [AUDIENCE.md](AUDIENCE.md), [MONETIZATION.md](MONETIZATION.md) (not active), [METRICS.md](METRICS.md).
 
 ## Adding a tool
 Add `{id, name, category, url}` to `data/tools.json`; confirm the URL is allowed by the site's robots.txt and ToS and that `npm run fetch -- <id>` extracts ≥5 lines. Pages that render prices client-side only (JS) are not supported.

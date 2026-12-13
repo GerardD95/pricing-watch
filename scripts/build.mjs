@@ -18,19 +18,22 @@ const FREE = /\b(free|hobby|starter|\$0|€0|unlimited)\b|\$0/i;
 fs.rmSync(DIST, { recursive: true, force: true });
 const write = (p, c) => { fs.mkdirSync(path.dirname(path.join(DIST, p)), { recursive: true }); fs.writeFileSync(path.join(DIST, p), c); };
 
-const css = `body{font:16px/1.5 system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;color:#1a1a1a}
-table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:.4rem;text-align:left;vertical-align:top}
-.add{background:#e6ffed}.rm{background:#ffeef0;text-decoration:line-through}code,li{overflow-wrap:anywhere}.muted{color:#666;font-size:.9rem}
-.bad{color:#b00}nav a{margin-right:1rem}footer{margin-top:3rem;border-top:1px solid #ddd;padding-top:1rem}`;
-const page = (title, body, p, desc = 'Diff-verified pricing and free-tier changes for developer tools, with source links.') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+const css = `:root{color-scheme:light dark;--bg:#fff;--fg:#1f2328;--mut:#656d76;--bd:#d0d7de;--add:#dafbe1;--rm:#ffebe9;--link:#0969da}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--bd:#30363d;--add:#12261e;--rm:#2d1214;--link:#58a6ff}}
+body{font:15px/1.5 system-ui,sans-serif;max-width:56rem;margin:0 auto;padding:1rem;background:var(--bg);color:var(--fg)}a{color:var(--link)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
+ul{padding-left:1.1rem}li{overflow-wrap:anywhere}.d{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;list-style:none;padding:.1rem .4rem;margin:0}.d.add{background:var(--add)}.d.rm{background:var(--rm)}
+.muted{color:var(--mut);font-size:.875rem}.bad{color:#d1242f}nav a{margin-right:1rem}footer{margin-top:3rem;border-top:1px solid var(--bd);padding-top:1rem}
+input,select{font:inherit;padding:.3rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px}h1{font-size:1.3rem}h2{font-size:1.15rem}h3{font-size:1rem;margin:1rem 0 .3rem}`;
+const page = (title, body, p, desc = 'Dev tool pricing and free-tier limits, diffed daily. Verbatim lines, source-linked, RSS.') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${p}">
 <link rel="alternate" type="application/rss+xml" title="Pricing changes" href="${SITE}/feed.xml"><style>${css}</style></head><body>
 <header><h1><a href="/" style="color:inherit;text-decoration:none">Pricing Watch</a></h1>
 <nav><a href="/">Tools</a><a href="/changes/">Changes</a><a href="/about/">Methodology</a><a href="/feed.xml">RSS</a></nav></header><main>${body}</main>
-<footer class="muted">Data is scraped from the public pages linked on each tool page and may be incomplete or out of date — always confirm on the vendor's site. Not affiliated with any listed vendor. Open source: <a href="https://github.com/GerardD95/pricing-watch">GerardD95/pricing-watch</a>.</footer></body></html>`;
+<footer class="muted">Scraped; may be incomplete or stale — verify on the vendor's site. Not affiliated with any vendor. No ads, no affiliate links, no tracking. Open source: <a href="https://github.com/GerardD95/pricing-watch">GerardD95/pricing-watch</a>.</footer></body></html>`;
 
 const changeHtml = c => `<h3><a href="/tools/${c.tool}/">${esc(byId[c.tool]?.name || c.tool)}</a> <span class="muted">${day(c.detectedAt)} · <a href="${esc(c.url)}" rel="noopener">source</a></span></h3>
-<ul>${c.removed.map(l => `<li class="rm">${esc(l)}</li>`).join('')}${c.added.map(l => `<li class="add">${esc(l)}</li>`).join('')}</ul>`;
+<ul style="padding:0">${c.removed.map(l => `<li class="d rm">- ${esc(l)}</li>`).join('')}${c.added.map(l => `<li class="d add">+ ${esc(l)}</li>`).join('')}</ul>`;
 
 // index
 const rows = tools.map(t => {
@@ -38,10 +41,13 @@ const rows = tools.map(t => {
   const status = s.status === 'ok' ? 'ok' : `<span class="bad">${esc(s.status || 'not yet checked')}</span>`;
   return `<tr><td><a href="/tools/${t.id}/">${esc(t.name)}</a></td><td>${esc(t.category)}</td><td>${day(s.okAt)}</td><td>${day(s.lastChange)}</td><td>${status}</td></tr>`;
 }).join('');
-write('index.html', page('Pricing Watch — developer tool pricing & free-tier change tracker',
-  `<p>We check the public pricing pages of ${tools.length} developer tools every day, store every version in git, and publish only changes confirmed on two consecutive checks — each with a link to the source page.</p>
-<h2>Latest changes</h2>${changes.slice(0, 5).map(changeHtml).join('') || '<p class="muted">Baseline captured; no confirmed changes yet. Changes appear here after they are observed on two consecutive daily checks.</p>'}
-<h2>Tracked tools</h2><table><tr><th>Tool</th><th>Category</th><th>Last checked OK</th><th>Last change</th><th>Status</th></tr>${rows}</table>`, '/'));
+const cats = [...new Set(tools.map(t => t.category))].sort();
+write('index.html', page('Pricing Watch — dev tool pricing & free-tier changes',
+  `<p>Pricing pages of ${tools.length} dev tools, fetched daily, diffed, in git. Changes are published after 2 consecutive confirmations. Verbatim lines, source on every item. <a href="/about/">Methodology</a> · <a href="/feed.xml">RSS</a></p>
+<h2>Latest changes</h2>${changes.slice(0, 5).map(changeHtml).join('') || '<p class="muted">No confirmed changes yet. Baseline taken ' + day(stateOf(tools[0].id).since) + '.</p>'}
+<h2>Tools</h2><p><input id="q" placeholder="filter…" aria-label="filter tools"> <select id="c" aria-label="category"><option value="">all</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select></p>
+<table id="t"><tr><th>Tool</th><th>Category</th><th>Checked</th><th>Changed</th><th>Status</th></tr>${rows}</table>
+<script>const q=document.getElementById('q'),c=document.getElementById('c'),rs=[...document.querySelectorAll('#t tr')].slice(1);function f(){rs.forEach(r=>{const t=r.textContent.toLowerCase();r.hidden=!(t.includes(q.value.toLowerCase())&&(!c.value||r.cells[1].textContent===c.value))})}q.oninput=c.onchange=f</script>`, '/'));
 
 // tool pages
 for (const t of tools) {
@@ -52,9 +58,9 @@ for (const t of tools) {
   const hist = changes.filter(c => c.tool === t.id);
   write(`tools/${t.id}/index.html`, page(`${t.name} pricing & free tier changes — Pricing Watch`,
     `<h2>${esc(t.name)} <span class="muted">${esc(t.category)}</span></h2>
-<p>Source: <a href="${esc(t.url)}" rel="noopener">${esc(t.url)}</a><br><span class="muted">Last successful check: ${day(s.okAt)} · Tracking since: ${day(s.since)} · Status: ${esc(s.status || 'unchecked')}${s.error ? ' — ' + esc(s.error) : ''}</span></p>
-<h3>Change history</h3>${hist.map(changeHtml).join('') || '<p class="muted">No confirmed changes since tracking began.</p>'}
-<h3>Free-tier / entry lines (verbatim from source)</h3><ul>${free.map(l => `<li>${esc(l)}</li>`).join('') || '<li class="muted">none extracted</li>'}</ul>
+<p>Source: <a href="${esc(t.url)}" rel="noopener">${esc(t.url)}</a><br><span class="muted">Checked: ${day(s.okAt)} · Since: ${day(s.since)} · Status: ${esc(s.status || 'unchecked')}${s.error ? ' — ' + esc(s.error) : ''}</span></p>
+<h3>Changes · <a href="/tools/${t.id}/feed.xml">RSS</a></h3>${hist.map(changeHtml).join('') || '<p class="muted">None since tracking began.</p>'}
+<h3>Free / entry lines (verbatim)</h3><ul>${free.map(l => `<li>${esc(l)}</li>`).join('') || '<li class="muted">none extracted</li>'}</ul>
 <details><summary>All ${lines.length} tracked price &amp; limit lines</summary><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>
 <p class="muted">Raw extracted lines are versioned at <a href="https://github.com/GerardD95/pricing-watch/commits/main/data/snapshots/${t.id}.txt">data/snapshots/${t.id}.txt</a>.</p>`,
     `/tools/${t.id}/`, `Tracked pricing and free-tier lines for ${t.name}, with change history and source link.`));
@@ -70,9 +76,11 @@ write('about/index.html', page('Methodology — Pricing Watch', `<h2>Methodology
 <li>Full history lives in the <a href="https://github.com/GerardD95/pricing-watch">git repository</a>.</li></ul>
 <p>Affiliate disclosure: if affiliate links are ever added, they will be marked <code>rel="sponsored"</code> and disclosed on the page. No affiliate links exist today.</p>`, '/about/'));
 
-const items = changes.slice(0, 50).map(c => `<item><title>${esc(byId[c.tool]?.name || c.tool)}: pricing page changed (${day(c.detectedAt)})</title><link>${SITE}/tools/${c.tool}/</link><guid isPermaLink="false">${c.id}</guid><pubDate>${new Date(c.detectedAt).toUTCString()}</pubDate><description>${esc(
+const mkItems = list => list.slice(0, 50).map(c => `<item><title>${esc(byId[c.tool]?.name || c.tool)}: pricing page changed (${day(c.detectedAt)})</title><link>${SITE}/tools/${c.tool}/</link><guid isPermaLink="false">${c.id}</guid><pubDate>${new Date(c.detectedAt).toUTCString()}</pubDate><description>${esc(
   c.removed.map(l => '− ' + l).concat(c.added.map(l => '+ ' + l)).join('\n') + '\nSource: ' + c.url)}</description></item>`).join('');
-write('feed.xml', `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Pricing Watch</title><link>${SITE}</link><description>Confirmed pricing and free-tier changes for developer tools</description>${items}</channel></rss>`);
+const rss = (title, link, list) => `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>${esc(title)}</title><link>${link}</link><description>Confirmed pricing and free-tier changes</description>${mkItems(list)}</channel></rss>`;
+write('feed.xml', rss('Pricing Watch', SITE, changes));
+for (const t of tools) write(`tools/${t.id}/feed.xml`, rss(`Pricing Watch: ${t.name}`, `${SITE}/tools/${t.id}/`, changes.filter(c => c.tool === t.id)));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['/', '/changes/', '/about/', ...tools.map(t => `/tools/${t.id}/`)].map(u => `<url><loc>${SITE}${u}</loc></url>`).join('')}</urlset>`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 
