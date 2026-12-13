@@ -32,10 +32,12 @@ GitHub / docs-site look: system or monospace font, dark mode following OS, dense
 Terse copy; dark mode; monospace diffs; filterable table; per-tool RSS; source + timestamp on every item; no popups; affiliate disclosure on /about/ and `rel="sponsored"` if ever added.
 
 ## Design direction
-Readers are developers who scan, not read. They live in terminals, `git diff`, changelogs and status pages, and trust sources they can cite.
-- **Identity:** "financial-times-meets-terminal". Warm paper (`#f6f3ea`) with a single vermilion accent, not the default GitHub blue/grey. A serif (Charter/Georgia) is used for headlines and one-line verdicts. Monospace carries every number, price and diff. Pairing is deliberate: the serif says "reporting", the monospace says "verbatim data".
-- **Layout:** double-rule masthead with a dateline (`date · 30/30 sources ok`) as a trust signal. Newest changes first as bordered cards; the diff uses red/green bars plus `+`/`-` so colour is never the only signal. Dense table with sticky uppercase headers and tabular numerals.
-- **Mobile:** the table collapses into labelled cards.
-- **Motion:** only a slow pulse on the live dot and a press-down on buttons; both respect `prefers-reduced-motion`.
-- **Empty state:** "Quiet so far" explains the two-observation rule instead of showing a blank.
-- **Dark mode:** warm charcoal, same accent.
+Readers are developers choosing tools. They scan like `git diff` or Hacker News: dense rows, numbers first, every claim linkable.
+- **Identity:** a diff-native ticker. GitHub-dark neutral base (light variant follows the OS), diff green/red as the only strong colours, yellow reserved for "changed today" and focus. Links are underlined, not blue.
+- **Type:** system sans for names and headlines, monospace with tabular numerals for prices, limits and timestamps. Section labels are small caps-style mono-ish uppercase.
+- **Recognition:** each vendor's own favicon in rows (fetched once by `scripts/icons.mjs` and committed; no hot-linking, no third-party calls). Monogram fallback.
+- **Scan path:** value prop, then the latest changes strip (or, when quiet, "0 confirmed changes in 30 days" plus a "recently verified by hand" list so the page is never dead), then the dense table.
+- **Changes:** type tags (PRICE/LIMIT/FREE TIER), `+`/`-` bars (not colour alone), "changed today" row highlight, "new since your last visit" dot (localStorage only, nothing sent).
+- **Compare:** side-by-side columns; best value highlighted with a "lowest" label, only computed from hand-verified plan data.
+- **Keyboard:** `/` search, arrows or j/k move, Enter opens, Esc clears.
+- **Mobile:** table rows become labelled cards. Motion: a slow live-dot pulse only, off under `prefers-reduced-motion`.

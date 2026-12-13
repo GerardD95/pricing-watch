@@ -1,32 +1,287 @@
 {
-  "vercel": { "summary": "Hobby $0/mo (limits not listed on the pricing page); Pro $20/mo incl. $20 usage credit", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Hobby", "price": "$0/mo" }, { "name": "Pro", "price": "$20/mo", "included": ["$20 of included usage credit"] }],
-    "evidence": ["Hobby — $0 /mo.", "Popular — $20 /mo.", "$20 of included usage credit"] },
-  "netlify": { "summary": "Free: $0 forever, unlimited deploy previews (usage is credit-based); paid plan from $9/mo", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Free", "price": "$0", "included": ["Unlimited deploy previews"] }, { "name": "Paid (entry)", "price": "$9/mo" }],
-    "evidence": ["Unlimited deploy previews", "$9 a month"] },
-  "cloudflare-pages": { "summary": "Free: 1 concurrent build, 20-minute build timeout, 25 MiB max file, 100 projects", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Free", "price": "$0", "included": ["1 build at a time", "Builds time out after 20 minutes", "25 MiB max single asset", "100 projects"] }],
-    "evidence": ["1 build at a time", "Builds time out after 20 minutes", "25 MiB", "limit of 100 projects"] },
-  "render": { "summary": "Hobby $0/mo + compute (5 GB bandwidth); Pro $25/mo + compute (25 GB bandwidth)", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Hobby", "price": "$0/mo + compute", "included": ["5 GB bandwidth"] }, { "name": "Pro", "price": "$25/mo + compute", "included": ["25 GB bandwidth", "Unlimited users & services"] }],
-    "evidence": ["$0/mo + compute", "$25/mo + compute", "5 GB of bandwidth included", "25 GB bandwidth included"] },
-  "supabase": { "summary": "Free: 500 MB database, 5 GB egress, 1 GB file storage; Pro from $25/month", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Free", "price": "$0/month", "included": ["500 MB database size", "5 GB egress", "1 GB file storage"] }, { "name": "Pro", "price": "from $25/month" }],
-    "evidence": ["500 MB database size", "5 GB egress", "1 GB file storage", "$25 / month"] },
-  "neon": { "summary": "Free: 100 projects, 1 GB storage and 5 GB egress per project", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Free", "price": "$0", "included": ["100 projects", "1 GB of storage per project", "5 GB of egress per project"] }],
-    "evidence": ["100 projects", "1 GB of storage per project", "5 GB of egress per project"] },
-  "upstash": { "summary": "Free (Redis): 250 MB data, 10 GB bandwidth, 500K commands/month; pay-as-you-go $0.2 per 100K commands", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Free", "price": "$0", "included": ["250 MB data", "10 GB monthly bandwidth", "500K monthly commands"] }, { "name": "Pay as You Go", "price": "$0.2 per 100K commands" }],
-    "evidence": ["250 MB", "10 GB", "500K", "$0.2 per 100K commands"] },
-  "resend": { "summary": "Free: 3,000 emails/mo, 100/day, 3 domains; Pro $20/mo: 50,000 emails; Scale $90/mo: 100,000 emails", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Free", "price": "$0/mo", "included": ["3,000 emails/mo", "100 emails a day", "3 domains"] }, { "name": "Pro", "price": "$20/mo", "included": ["50,000 emails/mo", "10 domains"] }, { "name": "Scale", "price": "$90/mo", "included": ["100,000 emails/mo", "1,000 domains"] }],
-    "evidence": ["3,000 emails / mo", "100 emails a day", "3 domains", "50,000 emails / mo", "100,000 emails / mo"] },
-  "posthog": { "summary": "Free every month: 1M analytics events, 5K session recordings, 1M feature-flag requests, 1 project", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Free", "price": "$0", "included": ["1M analytics events", "5K session recordings", "1M feature flag requests", "1 project, 1-year data retention"] }],
-    "evidence": ["Analytics — 1M events", "Session replay — 5K recordings", "Feature flags — 1M requests", "1 project, 1-year data retention"] },
-  "sentry": { "summary": "Team $29/mo; Business $89/mo (free plan limits not verified)", "verifiedAt": "2026-12-13",
-    "plans": [{ "name": "Team", "price": "$29/mo", "included": ["Unlimited users"] }, { "name": "Business", "price": "$89/mo" }],
-    "evidence": ["Team — $29/mo", "Business — $89/mo", "Unlimited users"] }
+ "vercel": {
+  "summary": "Hobby $0/mo (limits not listed on the pricing page); Pro $20/mo incl. $20 usage credit",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Hobby",
+    "price": "$0/mo"
+   },
+   {
+    "name": "Pro",
+    "price": "$20/mo",
+    "included": [
+     "$20 of included usage credit"
+    ]
+   }
+  ],
+  "evidence": [
+   "Hobby — $0 /mo.",
+   "Popular — $20 /mo.",
+   "$20 of included usage credit"
+  ]
+ },
+ "netlify": {
+  "summary": "Free: $0 forever, unlimited deploy previews (usage is credit-based); paid plan from $9/mo",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "included": [
+     "Unlimited deploy previews"
+    ]
+   },
+   {
+    "name": "Paid (entry)",
+    "price": "$9/mo"
+   }
+  ],
+  "evidence": [
+   "Unlimited deploy previews",
+   "$9 a month"
+  ]
+ },
+ "cloudflare-pages": {
+  "summary": "Free: 1 concurrent build, 20-minute build timeout, 25 MiB max file, 100 projects",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "included": [
+     "1 build at a time",
+     "Builds time out after 20 minutes",
+     "25 MiB max single asset",
+     "100 projects"
+    ]
+   }
+  ],
+  "evidence": [
+   "1 build at a time",
+   "Builds time out after 20 minutes",
+   "25 MiB",
+   "limit of 100 projects"
+  ]
+ },
+ "render": {
+  "summary": "Hobby $0/mo + compute (5 GB bandwidth); Pro $25/mo + compute (25 GB bandwidth)",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Hobby",
+    "price": "$0/mo + compute",
+    "included": [
+     "5 GB bandwidth"
+    ]
+   },
+   {
+    "name": "Pro",
+    "price": "$25/mo + compute",
+    "included": [
+     "25 GB bandwidth",
+     "Unlimited users & services"
+    ]
+   }
+  ],
+  "evidence": [
+   "$0/mo + compute",
+   "$25/mo + compute",
+   "5 GB of bandwidth included",
+   "25 GB bandwidth included"
+  ]
+ },
+ "supabase": {
+  "summary": "Free: 500 MB database, 5 GB egress, 1 GB file storage; Pro from $25/month",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0/month",
+    "included": [
+     "500 MB database size",
+     "5 GB egress",
+     "1 GB file storage"
+    ]
+   },
+   {
+    "name": "Pro",
+    "price": "from $25/month"
+   }
+  ],
+  "evidence": [
+   "500 MB database size",
+   "5 GB egress",
+   "1 GB file storage",
+   "$25 / month"
+  ]
+ },
+ "neon": {
+  "summary": "Free: 100 projects, 1 GB storage and 5 GB egress per project",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "included": [
+     "100 projects",
+     "1 GB of storage per project",
+     "5 GB of egress per project"
+    ]
+   }
+  ],
+  "evidence": [
+   "100 projects",
+   "1 GB of storage per project",
+   "5 GB of egress per project"
+  ]
+ },
+ "upstash": {
+  "summary": "Free (Redis): 250 MB data, 10 GB bandwidth, 500K commands/month; pay-as-you-go $0.2 per 100K commands",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "included": [
+     "250 MB data",
+     "10 GB monthly bandwidth",
+     "500K monthly commands"
+    ]
+   },
+   {
+    "name": "Pay as You Go",
+    "price": "$0.2 per 100K commands"
+   }
+  ],
+  "evidence": [
+   "250 MB",
+   "10 GB",
+   "500K",
+   "$0.2 per 100K commands"
+  ]
+ },
+ "resend": {
+  "summary": "Free: 3,000 emails/mo, 100/day, 3 domains; Pro $20/mo: 50,000 emails; Scale $90/mo: 100,000 emails",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0/mo",
+    "included": [
+     "3,000 emails/mo",
+     "100 emails a day",
+     "3 domains"
+    ]
+   },
+   {
+    "name": "Pro",
+    "price": "$20/mo",
+    "included": [
+     "50,000 emails/mo",
+     "10 domains"
+    ]
+   },
+   {
+    "name": "Scale",
+    "price": "$90/mo",
+    "included": [
+     "100,000 emails/mo",
+     "1,000 domains"
+    ]
+   }
+  ],
+  "evidence": [
+   "3,000 emails / mo",
+   "100 emails a day",
+   "3 domains",
+   "50,000 emails / mo",
+   "100,000 emails / mo"
+  ]
+ },
+ "posthog": {
+  "summary": "Free every month: 1M analytics events, 5K session recordings, 1M feature-flag requests, 1 project",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "included": [
+     "1M analytics events",
+     "5K session recordings",
+     "1M feature flag requests",
+     "1 project, 1-year data retention"
+    ]
+   }
+  ],
+  "evidence": [
+   "Analytics — 1M events",
+   "Session replay — 5K recordings",
+   "Feature flags — 1M requests",
+   "1 project, 1-year data retention"
+  ]
+ },
+ "sentry": {
+  "summary": "Team $29/mo; Business $89/mo (free plan limits not verified)",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Team",
+    "price": "$29/mo",
+    "included": [
+     "Unlimited users"
+    ]
+   },
+   {
+    "name": "Business",
+    "price": "$89/mo"
+   }
+  ],
+  "evidence": [
+   "Team — $29/mo",
+   "Business — $89/mo",
+   "Unlimited users"
+  ]
+ },
+ "railway": {
+  "summary": "Entry tier: $5 monthly usage credits, up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume; higher tiers raise limits",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Tier 1 (entry)",
+    "price": "$0",
+    "included": [
+     "$5 of monthly usage credits",
+     "Up to 1 vCPU / 0.5 GB RAM per service",
+     "0.5 GB volume storage"
+    ]
+   }
+  ],
+  "evidence": [
+   "$5 of monthly usage credits, services wake on request",
+   "Up to 1 vCPU / 0.5 GB RAM per service, 0.5 GB volume storage",
+   "Up to 48 vCPU / 48 GB RAM per service",
+   "Includes $20 of monthly usage credits"
+  ]
+ },
+ "linear": {
+  "summary": "Free: $0, unlimited members and issues; paid from $10 per user/month billed yearly",
+  "verifiedAt": "2026-12-13",
+  "plans": [
+   {
+    "name": "Free",
+    "price": "$0",
+    "included": [
+     "Unlimited members",
+     "Unlimited issues"
+    ]
+   }
+  ],
+  "evidence": [
+   "Free — $0",
+   "Unlimited members",
+   "Unlimited issues",
+   "$10 per user/month Billed yearly"
+  ]
+ }
 }
