@@ -1,9 +1,7 @@
-Start for free
-Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting.
-Deploy for free
 $0/mo
 For teams deploying production-grade apps and agents. — $25/mo
 For teams that need advanced governance and compliance. — $499/mo
+Deploy for free
 Connect your repo, and goDeploy up to 25 services5 GB of bandwidth includedSingle-service previewsGlobal regions & CDNCustom domainsFirewall & DDoS mitigationChat support
 5 GB of bandwidth included
 All Hobby features, plus:Unlimited users & services25 GB bandwidth includedFull-stack previewsHorizontal autoscalingIsolated environmentsOIDC authenticationAWS Private LinksWorkspace audit logs

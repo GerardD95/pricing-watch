@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-13T15:42:14.212Z",
+ "checkedAt": "2026-12-13T15:44:00.630Z",
  "current": [
   "Start for free",
   "Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting.",
@@ -151,9 +151,12 @@
   "A $1 USD transaction is performed as a credit security check to ensure your card details are correct and authorized. The charge is refunded after the transaction completes."
  ],
  "hash": "e200a8bc71483c71",
- "pending": null,
+ "pending": {
+  "hash": "54b71698eb6afd11",
+  "firstSeen": "2026-12-13T15:44:00.630Z"
+ },
  "status": "ok",
  "error": null,
- "okAt": "2026-12-13T15:42:14.212Z",
+ "okAt": "2026-12-13T15:44:00.630Z",
  "since": "2026-12-13T15:42:14.212Z"
 }
