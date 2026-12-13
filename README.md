@@ -17,6 +17,9 @@ npm ci && npm test && npm run fetch && npm run build   # output in dist/
 ## Deploy (Cloudflare Pages, free) — needs a user login
 See [DEPLOY.md](DEPLOY.md). Docs: [AUDIENCE.md](AUDIENCE.md), [MONETIZATION.md](MONETIZATION.md) (not active), [METRICS.md](METRICS.md).
 
+## Data quality
+Automated extraction only produces raw, unverified lines (collapsed on tool pages). Plan tables and one-line free-tier summaries come from `data/curated.json`, hand-verified per tool with `evidence` strings that must still appear in the latest snapshot (otherwise the page shows “re-verify”). `scripts/check.mjs` (part of `npm test`) fails CI on malformed entries or junk plan labels. Tools without a curated entry show only the source link, raw lines and confirmed changes.
+
 ## Adding a tool
 Add `{id, name, category, url}` to `data/tools.json`; confirm the URL is allowed by the site's robots.txt and ToS and that `npm run fetch -- <id>` extracts ≥5 lines. Pages that render prices client-side only (JS) are not supported.
 

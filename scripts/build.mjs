@@ -1,6 +1,7 @@
 // Static site generator: data/ -> dist/. No LLM-written prose; every pricing line is verbatim from the cited source.
 import fs from 'node:fs';
 import path from 'node:path';
+import { staleEvidence } from './curated.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -10,7 +11,7 @@ const REPO = 'https://github.com/GerardD95/pricing-watch';
 const readJson = (f, d) => (fs.existsSync(path.join(ROOT, f)) ? JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')) : d);
 
 const tools = readJson('data/tools.json', []);
-const summaries = readJson('data/summaries.json', {});
+const summaries = readJson('data/curated.json', {});
 const changes = readJson('data/changes.json', []).sort((a, b) => b.detectedAt.localeCompare(a.detectedAt));
 const byId = Object.fromEntries(tools.map(t => [t.id, t]));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -37,8 +38,7 @@ const headline = c => {
 // A summary counts as verified only while all its evidence strings still appear in the latest snapshot.
 const summaryOf = id => {
   const m = summaries[id]; if (!m) return null;
-  const text = linesOf(id).join('\n');
-  return { ...m, stale: !m.evidence.every(e => text.includes(e)) };
+  return { ...m, stale: staleEvidence(id, m).length > 0 };
 };
 const cutoff = Date.now() - 30 * 864e5;
 const recent = id => { const s = states[id]; return s.lastChange && Date.parse(s.lastChange) > cutoff ? day(s.lastChange) : null; };
@@ -85,31 +85,31 @@ const rows = tools.map(t => {
 const home = `<p><strong>Know when your dev tools change pricing or cut free tiers.</strong> ${tools.length} SaaS tools checked daily; every change shown word-for-word with a source link.</p>
 <p><a class="cta" href="/feed.xml">Subscribe via RSS</a><a class="cta" href="${REPO}/subscription">Watch on GitHub</a><span class="muted">Last scrape: ${lastRun ? lastRun.slice(0, 16).replace('T', ' ') + ' UTC' : '—'} · ${okCount}/${tools.length} ok</span></p>
 <h2>Latest changes</h2>${changes.slice(0, 5).map(changeHtml).join('') || '<p class="muted">No confirmed changes in the last 30 days. A change is listed once it shows up on two consecutive daily checks.</p>'}
-<h2>Tools</h2><p><label for="q">Search tools</label><input id="q" type="search"> <label for="c">Category</label><select id="c"><option value="">all</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
+<h2>Tools</h2><p><label for="q">Search tools</label><input id="q" type="search"> <input id="r" type="checkbox"> <label for="r">Changed in last 30 days</label> <label for="c">Category</label><select id="c"><option value="">all</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
  · Compare: ${cats.map(c => `<a href="/category/${slug(c)}/">${esc(c)}</a>`).join(', ')}</p>
-<table id="t"><caption>Free-tier summaries are hand-verified against the source lines; “—” means not verified yet. Click a header to sort.</caption>
+<table id="t"><caption>Free-tier summaries are hand-verified against the source lines; “—” means not verified yet (no automated guesses). Click a header to sort.</caption>
 <thead><tr><th scope="col" class="s">Tool</th><th scope="col" class="s">Category</th><th scope="col">Free tier (one line)</th><th scope="col" class="s">Changed</th><th scope="col" class="s">Checked</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table>
-<script>const q=document.getElementById('q'),c=document.getElementById('c'),b=document.querySelector('#t tbody'),rs=[...b.rows];
-function f(){rs.forEach(r=>{r.hidden=!(r.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!c.value||r.cells[1].textContent===c.value))})}q.oninput=c.onchange=f;
+<script>const r=document.getElementById('r'),q=document.getElementById('q'),c=document.getElementById('c'),b=document.querySelector('#t tbody'),rs=[...b.rows];
+function f(){rs.forEach(x=>{x.hidden=!(x.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!c.value||x.cells[1].textContent===c.value)&&(!r.checked||x.cells[3].dataset.v))})}q.oninput=c.onchange=r.onchange=f;
 document.querySelectorAll('th.s').forEach((h,i)=>h.onclick=()=>{const d=h.dataset.d==='1'?-1:1;h.dataset.d=d;h.setAttribute('aria-sort',d>0?'ascending':'descending');rs.sort((a,z)=>{const x=a.cells[i].dataset.v??a.cells[i].textContent,y=z.cells[i].dataset.v??z.cells[i].textContent;return x.localeCompare(y)*d}).forEach(r=>b.append(r))})</script>`;
-write('index.html', page('Pricing Watch — dev tool pricing & free-tier changes', home, '/', 'Know when your dev tools change pricing or cut free tiers. Checked daily, word-for-word diffs, source-linked, RSS.'));
+const ld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Pricing Watch', url: SITE + '/', description: 'Dev tool pricing and free-tier changes, checked daily.' })}</script>`;
+write('index.html', page('Pricing Watch — dev tool pricing & free-tier changes', home, '/', 'Know when your dev tools change pricing or cut free tiers. Checked daily, word-for-word diffs, source-linked, RSS.').replace('</head>', ld + '</head>'));
 
 // ---------- tool pages ----------
-const PLAN = /^(.{1,60}?) — ([$€£]\s?\d.*)$/;
+const ORPHAN = /^(then|for|or|and|per|from|\+|\)|\/|-|\d[\d.,\s]*[a-z/ ]{0,12}$)/i;
+const readable = l => !ORPHAN.test(l) && /[A-Za-z]{3,}/.test(l);
 for (const t of tools) {
   const s = states[t.id], lines = linesOf(t.id), m = summaryOf(t.id);
-  const plans = lines.map(l => l.match(PLAN)).filter(Boolean);
-  const rest = lines.filter(l => !PLAN.test(l));
-  const free = rest.filter(l => /\b(free|hobby|starter)\b|\$0\b|€0\b/i.test(l)).slice(0, 20);
+  const rest = lines.filter(l => readable(l));
   const hist = changes.filter(c => c.tool === t.id);
   const body = `<h2>${esc(t.name)} pricing &amp; free tier (tracked daily) <span class="badge">${esc(t.category)}</span></h2>
 <p>${m ? `<strong>${esc(m.summary)}</strong>${m.stale ? ' <span class="badge">re-verify: source lines changed</span>' : ''}<br>` : ''}
 <span class="muted">Source: <a href="${esc(t.url)}" rel="noopener">${esc(t.url)}</a> · Checked ${ago(s.okAt)} · Tracking since ${day(s.since)} · ${status(s)}${s.error ? ' — ' + esc(s.error) : ''}</span></p>
 <p><a class="cta" href="/tools/${t.id}/feed.xml">Subscribe to ${esc(t.name)} changes</a><a href="${reportLink(t)}" rel="noopener">Report a wrong line</a></p>
 <h3>Change history</h3>${hist.map(changeHtml).join('') || '<p class="muted">No confirmed changes since tracking began.</p>'}
-${plans.length ? `<h3>Plans and prices (as listed)</h3><table><thead><tr><th scope="col">Label</th><th scope="col">Price</th></tr></thead><tbody>${plans.map(p => `<tr><td>${esc(p[1])}</td><td>${esc(p[2])}</td></tr>`).join('')}</tbody></table>` : ''}
-<h3>Free and entry-level lines (verbatim from the pricing page)</h3><ul>${free.map(l => `<li>${esc(l)}</li>`).join('') || '<li class="muted">none extracted</li>'}</ul>
-<details><summary>All ${rest.length} limit and usage lines</summary><ul>${rest.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`;
+${m ? `<h3>Plans (hand-verified ${esc(m.verifiedAt)} against the source lines)</h3><table><thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">Included</th></tr></thead><tbody>${m.plans.map(p => `<tr><td>${esc(p.name)}</td><td>${esc(p.price)}</td><td>${esc((p.included || []).join('; ')) || '<span class="muted">—</span>'}</td></tr>`).join('')}</tbody></table>`
+  : '<p class="muted">No hand-verified plan table for this tool yet; automated extraction here is not reliable enough to label plans. See the source page.</p>'}
+<details><summary>Raw extracted price/limit lines (${rest.length}, unverified, may be fragments)</summary><ul>${rest.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>`;
   const desc = m ? `${t.name}: ${m.summary}. Change history and source link, checked daily.` : `${t.name} pricing and free-tier lines with change history and source link, checked daily.`;
   write(`tools/${t.id}/index.html`, page(`${t.name} pricing & free tier (tracked daily) — Pricing Watch`, body, `/tools/${t.id}/`, desc));
 }
@@ -139,7 +139,7 @@ write('about/index.html', page('Methodology — Pricing Watch', `<h2>Methodology
 <li>We extract visible lines that contain a price, a limit (GB, requests, seats…) or “unlimited”. Marketing/CTA lines are dropped. Lines are shown verbatim.</li>
 <li>A change is published once it is confirmed on two consecutive daily checks, which filters A/B tests and glitches. Each is labelled Price, Limit, Free tier or Other.</li>
 <li>Fetched from US servers; vendors may show other currency or plans elsewhere.</li>
-<li>Nothing is estimated or generated. Free-tier summaries are hand-written from the source lines and flagged “re-verify” if those lines change. If extraction fails the tool shows an error.</li>
+<li>Nothing is estimated or generated. Plan tables and free-tier summaries are hand-curated from the source lines and flagged “re-verify” if those lines change. If extraction fails the tool shows an error.</li>
 <li>Full history: <a href="${REPO}/commits/main/data">git log of data/</a>. Machine-readable: <a href="${REPO}/blob/main/data/tools.json">tools.json</a>. Request a tool: <a href="${REPO}/issues/new?title=Add+tool%3A+">open an issue</a>.</li></ul>
 <h3>Covered tools</h3><p>${tools.map(t => `<a href="/tools/${t.id}/">${esc(t.name)}</a>`).join(', ')}</p>
 <p>Affiliate disclosure: if affiliate links are ever added they will be marked <code>rel="sponsored"</code> and disclosed. None exist today.</p>`, '/about/', 'How Pricing Watch collects, filters and confirms dev tool pricing changes.'));
@@ -150,7 +150,7 @@ const rss = (title, link, list) => `<?xml version="1.0" encoding="UTF-8"?><rss v
 write('feed.xml', rss('Pricing Watch', SITE, changes));
 for (const t of tools) write(`tools/${t.id}/feed.xml`, rss(`Pricing Watch: ${t.name}`, `${SITE}/tools/${t.id}/`, changes.filter(c => c.tool === t.id)));
 const urls = ['/', '/changes/', '/about/', ...cats.map(c => `/category/${slug(c)}/`), ...comparePairs, ...tools.map(t => `/tools/${t.id}/`)];
-write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${SITE}${u}</loc></url>`).join('')}</urlset>`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${SITE}${u}</loc><lastmod>${(lastRun || new Date().toISOString()).slice(0, 10)}</lastmod></url>`).join('')}</urlset>`);
 write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 const week = changes.filter(c => Date.now() - Date.parse(c.detectedAt) < 7 * 864e5);
 write('digest.md', `# Pricing Watch digest\n\n${week.map(c => `## ${headline(c)}\n${c.removed.map(l => `- ~~${l}~~`).join('\n')}\n${c.added.map(l => `- ${l}`).join('\n')}\n\nSource: ${c.url}\n`).join('\n') || 'No confirmed changes this week.\n'}`);

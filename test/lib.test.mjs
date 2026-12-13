@@ -31,3 +31,10 @@ test('extract splits on br/li and drops CTAs', () => {
   const l = keyLines(extractLines('<ul><li>25 GB bandwidth<br>Unlimited users</li><li>Start for free</li><li>$0.00016<span>/minute</span></li></ul>'));
   assert.deepEqual(l, ['25 GB bandwidth', 'Unlimited users', '$0.00016 /minute']);
 });
+import { validateEntry } from '../scripts/curated.mjs';
+test('curated validation rejects junk labels', () => {
+  const ok = { summary: 's', evidence: ['x'], plans: [{ name: 'Pro', price: '$20/mo' }] };
+  assert.deepEqual(validateEntry('t', ok), []);
+  for (const bad of [')', 'Change plan', '2c-4g', 'Perfect for passion projects & simple websites.', '1. Choose your plan'])
+    assert.equal(validateEntry('t', { ...ok, plans: [{ name: bad, price: '$1' }] }).length > 0, true, bad);
+});
