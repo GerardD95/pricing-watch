@@ -1,0 +1,59 @@
+Always — $0
+$19 / month + usage
+Unlimited access to all Grafana Cloud services; simply pay as you go above the free tier
+8X5 email support
+$25,000 / year spend commit
+Limited to 10k active series per month
+$6.50 / 1k series
+Platform fee of $19 per month includes:
+10k active series per month then pay as you go
+8x5 email support
+As low as $3 / 1k series
+Minimum commit of $25,000 per year.
+Limited to 50 GB ingested per month
+14 day retention — $0.050/GB
+Process — $0.400/GB
+Write — $0.100/GB
+50 GB ingested per month then pay as you go
+8×5 email support
+FEATURES — $0.05/GB
+$0.40/GB
+$0.10/GB
+$0.01 / host hour ($7.20/host)
+$0.0007 / container hour ($0.50/container)
+$0.025 / host hour ($18/host)
+Limited to 50k sessions per month
+Limited to 10k replay sessions per month
+$0.75 / 1k sessions
+$2 per 1k replay sessions
+50k sessions per month then pay as you go
+10k replay sessions per month then pay as you go
+Limited to 2,232 host hours (3 database hosts)
+$0.07 / host hour (~$51 / host)
+2,232 database host hours, then pay as you go
+Limited to 3 active AI users per month (40M tokens / user / mo) & 25M tokens per month for system-initiated usage
+$20
+/ active AI user (includes 40M tokens per user)
+$2 / 1M tokens (for additional tokens)
+3 active AI users per month (40M tokens / user / mo) & 25M tokens per month for system-initiated usage, then pay as you go
+Automatically triggered investigations (alerts, incidents) draw from the system-initiated token pool (25M tokens per month)
+Investigations you run yourself count toward per-user Assistant allowances (40M tokens / user / mo)
+$2
+/ 1M tokens (beyond included allowances)
+25M tokens per month for system-initiated usage & 40M tokens per active AI user per month, then pay as you go
+Watcher runs and calibrations draw from the system-initiated token pool (25M tokens per month)
+$2 / 1M tokens
+25M tokens per month for system-initiated usage, then pay as you go
+Limited to 30k generations per month & 25M tokens per month for system-initiated usage (Evals & Guards)
+$1.50 / 1k generations
+$2 / 1M tokens (for Evals & Guards)
+30k generations per month & 25M tokens per month for system-initiated usage (Evals & Guards), then pay as you go
+Limited to 100k API test executions & 10k browser test executions per month
+$5 / 10k API test executions
+100k API test executions & 10k browser test executions per month then pay as you go
+$50 / 10k browser test executions
+$0.15 / virtual user hour
+Scale up to 1 million concurrent virtual users
+$8 / active user
+$55 / user with Enterprise Plugins
+$20 / active IRM user

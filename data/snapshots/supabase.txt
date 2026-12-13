@@ -1,0 +1,91 @@
+Perfect for passion projects & simple websites. — $0 / month
+Unlimited API requests
+500 MB database size
+Shared CPU • 500 MB RAM
+5 GB egress
+5 GB cached egress
+1 GB file storage
+From — $25 / month
+Additional from $10/mo.
+then $0.00325 per MAU
+8 GB disk size per project
+then $0.125 per GB
+250 GB egress
+then $0.09 per GB
+250 GB cached egress
+then $0.03 per GB
+100 GB file storage
+then $0.0213 per GB
+additional $60 per drain, per project
+$599 / month
+1. Choose your plan — $25 /month
+100K monthly active users
+250 GB bandwidth
+Paid plans include $10/mo in compute credits, enough to cover one Micro instance.
+Plan subscription — $25
+Compute Credits — −$10
+1 GB RAM / Shared compute / Connections: Direct 60, Pooler 200
+Starts from — $10 /month
+64 vCPUs and 256 GB RAM
+First instance free on paid plans — $10
+Shared compute — 1 GB
+Small — $15
+2 GB
+Medium — $60
+4 GB
+Large — $110
+Dedicated · 2 vCPUs — 8 GB
+XL — $210
+Dedicated · 4 vCPUs — 16 GB
+2XL — $410
+Dedicated · 8 vCPUs — 32 GB
+4XL — $960
+Dedicated · 16 vCPUs — 64 GB
+8XL — $1,870
+Dedicated · 32 vCPUs — 128 GB
+12XL — $2,800
+Dedicated · 48 vCPUs — 192 GB
+16XL — $3,730
+Dedicated · 64 vCPUs — 256 GB
+Scale database storage up to 60 TB and 80,000 IOPS.
+Balance between price and performance — 64 TB
+8 GB included then $0.125 per GB
+3,000 IOPS included then $0.024 per IOPS
+125 MB/s included then $0.095 per MB/s
+For mission critical applications — 60 TB
+$0.195 per GB
+$0.119 per IOPS
+Flat fee $10/month
+Starts from $100/month
+Change plan — $0 /month
+500 MB database size per project included
+Egress — 5 GB included
+Total Users — Unlimited
+Auth Audit Logs — 24 hours
+Storage — 1 GB included
+Max file upload size — 50 MB
+2 Million included
+100 GB included
+8 GB disk size per project included
+$100 per month per 7 days retention
+$100 per month per 7 days retention, >28 days retention available
+$0.01344 per branch, per hour
+250 GB included
+$0.053 per pipeline per hour
+$3.00 per GB processed during ongoing replication
+$0.60 per GB processed during initial sync
+$75 per month for first project
+then $10 per month per additional projects
+then $0.015 per MAU
+About Max file upload size — 500 GB
+then $5 per 1000 origin images
+then $10 per 1000
+5 Million included
+then $2.50 per Million
+Volume discounts on messages — 3 MB
+then $2 per 1 Million
+20 GB included
+then $0.50 per GB
+$60 per drain per month + $0.20 per million events + $0.09 per GB egress
+$10 per domain per month per project add on
+$10/domain/month

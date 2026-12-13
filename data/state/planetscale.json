@@ -1,0 +1,19 @@
+{
+ "checkedAt": "2026-12-13T16:00:23.354Z",
+ "current": [
+  "MySQL-compatible with horizontal sharding for massive scale. Runs on network-attached storage or PlanetScale Metal. Starting at $39/month.",
+  "Development and low-traffic production workloads. Starting at $5/month.",
+  "1 primary + 2 replicas across 3 availability zones. Starting at $15/month.",
+  "High-performance local NVMe storage. Starting at $50/month.",
+  "MySQL-compatible databases with horizontal sharding. Starting at $39/month. Pricing based on cluster size, VTGate configuration, and storage. Metal also available.",
+  "Single node — Starting at $5/month for development and low-traffic workloads",
+  "Metal — Starting at $50/month with local NVMe storage for high-performance needs",
+  "High Availability — Starting at $15/month with 1 primary + 2 replicas across 3 availability zones"
+ ],
+ "hash": "42a8134712efa442",
+ "pending": null,
+ "status": "ok",
+ "error": null,
+ "okAt": "2026-12-13T16:00:23.354Z",
+ "since": "2026-12-13T16:00:23.354Z"
+}

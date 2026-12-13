@@ -1,0 +1,10 @@
+10K search requests /month included then $1.75 per additional 1K search requests
+100K records included then $0.40 per additional 1K records
+10K search requests /month included then $0.50 per additional 1K search requests
+10K search requests/month
+50K records included
+5K recommendation requests/month
+5K crawls/month
+10,000 requests/mo included then $0.60 per additional 1K requests
+10,000/mo then $0.80 per additional 1K Crawls/mo
+Index Size Limit — 1 GB

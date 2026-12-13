@@ -1,0 +1,6 @@
+1 build at a time
+Builds time out after 20 minutes. Concurrent builds are counted per account. For Enterprise build limits, contact your account team.
+The maximum file size for a single Cloudflare Pages site asset is 25 MiB.
+Cloudflare Pages has a limit of 100 projects
+If you need to host more than 100 sites, use one of these products designed for scale:
+— Deploy static sites as individual Workers. Paid plans support up to 500 Workers per account, each serving up to 100,000 static asset files.
