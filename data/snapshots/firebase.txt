@@ -12,7 +12,7 @@ Network egress — 10 GiB/month
 No-cost up to 10 GiB/month
 20K writes/day
 No-cost up to 20K writes/day
-Lecturas de documentos — 50K reads/day
+Document reads — 50K reads/day
 No-cost up to 50K reads/day
 20K deletes/day
 No-cost up to 20K deletes/day
@@ -22,7 +22,8 @@ No-cost up to 40K write units/day
 No-cost up to 50K read units/day
 50K realtime update units/day
 No-cost up to 50K update units/day
-Luego, pagas $0.40 por millón
+No-cost up to 2M/month
+Then $0.40/million
 No-cost up to 400K/month
 No-cost up to 200K/month
 No-cost up to 5 GB/month
@@ -46,7 +47,7 @@ Then $0.90 per million operations
 starting as low as $9.37 / month
 Hosting — 10 GB
 No-cost up to 10 GB
-360 MB por día
+Data transfer — 360 MB/day
 No-cost up to 360 MB/day
 Then $0.15/GB
 You can create multiple database instances to go beyond the 200K concurrent limit. See
@@ -54,14 +55,14 @@ You can create multiple database instances to go beyond the 200K concurrent limi
 1 GB
 No-cost up to 1 GB
 Then $5/GB
-10 GB por mes
+10 GB/month
 (equivalent to ~10 GB/month)*
 Then $1/GB
 Then, $0.000006 per request
 ($0.06 / 10K requests)
 $0.000001 per request
 ($0.01 / 10K requests)
-Sin costo hasta 60 min por día
-Luego, pagas $1 por dispositivo y por hora
+No-cost up to 60 min/day
+Then $1/device/hour
 No-cost up to 30 min/day
 Then $5/device/hour
