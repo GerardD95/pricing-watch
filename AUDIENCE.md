@@ -30,3 +30,12 @@ GitHub / docs-site look: system or monospace font, dark mode following OS, dense
 
 ## How the product applies this
 Terse copy; dark mode; monospace diffs; filterable table; per-tool RSS; source + timestamp on every item; no popups; affiliate disclosure on /about/ and `rel="sponsored"` if ever added.
+
+## Design direction
+Readers are developers who scan, not read. They live in terminals, `git diff`, changelogs and status pages, and trust sources they can cite.
+- **Identity:** "financial-times-meets-terminal". Warm paper (`#f6f3ea`) with a single vermilion accent, not the default GitHub blue/grey. A serif (Charter/Georgia) is used for headlines and one-line verdicts. Monospace carries every number, price and diff. Pairing is deliberate: the serif says "reporting", the monospace says "verbatim data".
+- **Layout:** double-rule masthead with a dateline (`date · 30/30 sources ok`) as a trust signal. Newest changes first as bordered cards; the diff uses red/green bars plus `+`/`-` so colour is never the only signal. Dense table with sticky uppercase headers and tabular numerals.
+- **Mobile:** the table collapses into labelled cards.
+- **Motion:** only a slow pulse on the live dot and a press-down on buttons; both respect `prefers-reduced-motion`.
+- **Empty state:** "Quiet so far" explains the two-observation rule instead of showing a blank.
+- **Dark mode:** warm charcoal, same accent.

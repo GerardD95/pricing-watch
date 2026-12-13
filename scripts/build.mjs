@@ -43,52 +43,84 @@ const summaryOf = id => {
 const cutoff = Date.now() - 30 * 864e5;
 const recent = id => { const s = states[id]; return s.lastChange && Date.parse(s.lastChange) > cutoff ? day(s.lastChange) : null; };
 const reportLink = t => `${REPO}/issues/new?title=${encodeURIComponent('Wrong line: ' + t.name)}&body=${encodeURIComponent(`Tool: ${t.name}\nSource: ${t.url}\nWrong or missing line(s):\n\n`)}`;
-const status = s => (s.status === 'ok' ? '● ok' : `<strong class="bad">✕ ${esc(s.status || 'unchecked')}</strong>`);
+const status = s => (s.status === 'ok' ? '<span class="dot"></span>ok' : `<strong class="bad">▲ ${esc(s.status || 'unchecked')}</strong>`);
 const ago = iso => { if (!iso) return '—'; const h = Math.round((Date.now() - Date.parse(iso)) / 36e5); return h < 48 ? `${Math.max(h, 0)}h ago` : day(iso); };
 
 fs.rmSync(DIST, { recursive: true, force: true });
 const write = (p, c) => { fs.mkdirSync(path.dirname(path.join(DIST, p)), { recursive: true }); fs.writeFileSync(path.join(DIST, p), c); };
 
-const css = `:root{color-scheme:light dark;--bg:#fff;--fg:#1f2328;--mut:#656d76;--bd:#d0d7de;--add:#dafbe1;--rm:#ffebe9;--link:#0969da}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--bd:#30363d;--add:#12261e;--rm:#2d1214;--link:#58a6ff}}
-body{font:15px/1.5 system-ui,sans-serif;max-width:56rem;margin:0 auto;padding:1rem;background:var(--bg);color:var(--fg)}a{color:var(--link)}
-table{border-collapse:collapse;width:100%}caption{text-align:left;color:var(--mut);padding:.3rem 0}td,th{border-bottom:1px solid var(--bd);padding:.3rem .5rem;text-align:left;vertical-align:top}
-th[aria-sort],th.s{cursor:pointer}ul{padding-left:1.1rem}li{overflow-wrap:anywhere}
-.d{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;list-style:none;padding:.1rem .4rem;margin:0}.d.add{background:var(--add)}.d.rm{background:var(--rm)}
-.muted{color:var(--mut);font-size:.875rem}.bad{color:#d1242f}nav a{margin-right:1rem}footer{margin-top:3rem;border-top:1px solid var(--bd);padding-top:1rem}
-.badge{border:1px solid var(--bd);border-radius:1rem;padding:0 .5rem;font-size:.8rem;margin-left:.3rem}.cta{display:inline-block;border:1px solid var(--link);border-radius:6px;padding:.3rem .8rem;margin-right:.5rem;text-decoration:none}
-label{font-weight:600;margin-right:.3rem}input,select{font:inherit;padding:.3rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px}h1{font-size:1.3rem}h2{font-size:1.15rem}h3{font-size:1rem;margin:1rem 0 .3rem}`;
+const okCount = tools.filter(t => states[t.id].status === 'ok').length;
+const css = `:root{color-scheme:light dark;--bg:#f6f3ea;--panel:#fbf9f3;--fg:#15130f;--mut:#6a6556;--bd:#d9d3c2;--rule:#15130f;--acc:#c93c17;--up:#c93c17;--down:#1b7f4b;--add:#e3f0e4;--rm:#f8e3dc;--link:#15130f;--sel:#f1e6c4}
+@media(prefers-color-scheme:dark){:root{--bg:#131210;--panel:#1a1814;--fg:#ece7da;--mut:#9a9482;--bd:#2f2b22;--rule:#ece7da;--acc:#ff8a57;--up:#ff8a57;--down:#5fd08f;--add:#15271b;--rm:#2e1a14;--link:#ece7da;--sel:#2a2416}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+html,body{overflow-wrap:anywhere}body{font:15px/1.55 ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;max-width:62rem;margin:0 auto;padding:0 1.25rem 3rem;background:var(--bg);color:var(--fg);font-variant-numeric:tabular-nums}
+a{color:var(--link);text-decoration-color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}a:hover{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:2px}
+.mast{padding:1.1rem 0 .6rem;border-bottom:3px double var(--rule);margin-bottom:1.5rem}
+.mast .top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
+.brand{font:700 1.6rem/1 Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:-.01em;text-decoration:none}.brand b{color:var(--acc)}
+.dateline{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+nav{margin-top:.7rem;font-size:.85rem}nav a{margin-right:1.1rem;text-decoration:none;padding:.15rem 0;border-bottom:1px solid transparent}nav a:hover{border-bottom-color:var(--acc)}
+h1,h2,h3{font-family:Charter,"Iowan Old Style","Palatino Linotype",Georgia,serif;line-height:1.2}
+.lede{font:600 clamp(1.5rem,4.2vw,2.3rem)/1.15 Charter,"Iowan Old Style",Georgia,serif;letter-spacing:-.015em;margin:.2rem 0 .6rem;max-width:30ch}
+.sub{color:var(--mut);max-width:60ch;margin:0 0 1rem}
+h2{font-size:1.2rem;margin:2rem 0 .6rem;padding-bottom:.3rem;border-bottom:1px solid var(--rule)}h3{font-size:1rem;margin:1.2rem 0 .3rem}
+.bar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:.4rem 0 1.2rem}
+.cta{display:inline-block;margin-right:.3rem;background:var(--fg);color:var(--bg);padding:.4rem .9rem;text-decoration:none;font-weight:700;font-size:.85rem;box-shadow:3px 3px 0 var(--acc);transition:transform .12s,box-shadow .12s}
+.cta:hover{color:var(--bg);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--acc)}.cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--acc)}.cta.ghost{background:transparent;color:var(--fg);box-shadow:none;border:1px solid var(--fg)}.cta.ghost:hover{color:var(--acc);border-color:var(--acc);transform:none;box-shadow:none}
+.tick{font-size:.78rem;color:var(--mut)}.dot{display:inline-block;width:.55rem;height:.55rem;border-radius:50%;background:var(--down);margin-right:.35rem;vertical-align:baseline}
+@media(prefers-reduced-motion:no-preference){.dot{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}}
+.filters{display:flex;gap:.8rem 1.2rem;flex-wrap:wrap;align-items:center;margin:.4rem 0 .8rem;font-size:.85rem}.filters label{color:var(--mut)}
+input[type=search],select{font:inherit;font-size:.85rem;padding:.35rem .5rem;background:var(--panel);color:var(--fg);border:1px solid var(--bd);border-radius:0}input[type=search]{min-width:14rem}
+table{border-collapse:collapse;width:100%;font-size:.85rem}caption{text-align:left;color:var(--mut);font-size:.78rem;padding:0 0 .5rem}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);text-align:left;border-bottom:1px solid var(--rule);padding:.4rem .6rem;position:sticky;top:0;background:var(--bg)}
+th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--fg)}th[aria-sort=ascending]:after{content:" ▲"}th[aria-sort=descending]:after{content:" ▼"}
+td{border-bottom:1px solid var(--bd);padding:.5rem .6rem;vertical-align:top}tbody tr{transition:background .12s}tbody tr:hover{background:var(--sel)}
+td:first-child{font-weight:700;white-space:nowrap}
+ul{padding-left:1.1rem}li{overflow-wrap:anywhere}
+.chg{border:1px solid var(--bd);border-left:4px solid var(--acc);background:var(--panel);padding:.7rem .9rem;margin:.8rem 0}.chg h3{margin:0 0 .2rem;font-size:1.02rem}.chg ul{padding:0;margin:.5rem 0 0}
+.d{list-style:none;padding:.15rem .5rem;margin:0;font-size:.82rem}.d.add{background:var(--add);border-left:3px solid var(--down)}.d.rm{background:var(--rm);border-left:3px solid var(--up)}
+.muted{color:var(--mut);font-size:.8rem}.bad{color:var(--up)}
+.badge{border:1px solid var(--bd);padding:0 .4rem;font-size:.7rem;margin-left:.3rem;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}.badge.type{border-color:var(--acc);color:var(--acc)}
+.empty{border:1px dashed var(--bd);padding:1rem;color:var(--mut);background:var(--panel)}.empty strong{color:var(--fg);font-family:Charter,Georgia,serif;font-size:1.05rem}
+details{margin:.8rem 0}summary{cursor:pointer;color:var(--mut)}summary:hover{color:var(--fg)}
+.sum{font:600 1.15rem/1.35 Charter,"Iowan Old Style",Georgia,serif;margin:.4rem 0;max-width:52ch}
+footer{margin-top:3.5rem;border-top:3px double var(--rule);padding-top:1rem;color:var(--mut);font-size:.78rem}
+@media(max-width:640px){body{padding:0 .9rem 2rem;font-size:14px}input[type=search]{min-width:0;width:100%}
+.hasc table,.hasc thead,.hasc tbody,.hasc caption{display:block;width:100%}.hasc thead{position:absolute;left:-9999px}.hasc tbody tr{display:block;border:1px solid var(--bd);background:var(--panel);margin:0 0 .6rem;padding:.4rem .6rem}
+.hasc td{display:flex;gap:.6rem;border:0;padding:.15rem 0}.hasc td:before{content:attr(data-l);flex:0 0 5.5rem;color:var(--mut);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;padding-top:.15rem}.hasc td:first-child{white-space:normal;font-size:1rem}
+th{position:static}.cta{padding:.5rem .9rem}.bar{gap:.8rem}}`;
 
 const rawPage = (title, body, p, desc) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${p}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="${SITE}${p}"><meta name="twitter:card" content="summary">
 <link rel="alternate" type="application/rss+xml" title="Pricing Watch: all changes" href="${SITE}/feed.xml"><style>${css}</style></head><body>
-<header><h1><a href="/" style="color:inherit;text-decoration:none">Pricing Watch</a></h1>
+<header class="mast"><div class="top"><a class="brand" href="/">Pricing<b>/</b>Watch</a><span class="dateline">${new Date().toISOString().slice(0, 10)} · ${okCount}/${tools.length} sources ok</span></div>
 <nav><a href="/">Tools</a><a href="/changes/">Changes</a><a href="/about/">Methodology</a><a href="/feed.xml">RSS</a></nav></header><main>${body}</main>
 <footer class="muted">Scraped; may be incomplete or stale — verify on the vendor's site. Not affiliated with any vendor. No ads, affiliate links or tracking. <a href="${REPO}">Source</a> · <a href="${REPO}/issues/new">Report an issue</a></footer></body></html>`;
 const page = (...a) => rawPage(...a).replace(/href="\/(?!\/)/g, `href="${BASE}/`);
 const DESC = 'Dev tool pricing and free-tier limits, checked daily. Verbatim lines, source-linked, RSS.';
 
-const changeHtml = c => `<h3 id="c-${c.id}">${esc(headline(c))}</h3>
-<p class="muted">${day(c.detectedAt)} <span class="badge">${classify(c)}</span><span class="badge">confirmed on 2 daily checks</span> · <a href="${esc(c.url)}" rel="noopener">source</a> · <a href="/tools/${c.tool}/">${esc(byId[c.tool]?.name || c.tool)}</a></p>
-<ul style="padding:0">${c.removed.map(l => `<li class="d rm">- ${esc(l)}</li>`).join('')}${c.added.map(l => `<li class="d add">+ ${esc(l)}</li>`).join('')}</ul>`;
+const changeHtml = c => `<article class="chg"><h3 id="c-${c.id}">${esc(headline(c))}</h3>
+<p class="muted">${day(c.detectedAt)} <span class="badge type">${classify(c)}</span><span class="badge">2× confirmed</span> · <a href="${esc(c.url)}" rel="noopener">source</a> · <a href="/tools/${c.tool}/">${esc(byId[c.tool]?.name || c.tool)}</a></p>
+<ul style="padding:0">${c.removed.map(l => `<li class="d rm">- ${esc(l)}</li>`).join('')}${c.added.map(l => `<li class="d add">+ ${esc(l)}</li>`).join('')}</ul></article>`;
 
 // ---------- home ----------
-const okCount = tools.filter(t => states[t.id].status === 'ok').length;
 const lastRun = tools.map(t => states[t.id].checkedAt).filter(Boolean).sort().pop();
 const cats = [...new Set(tools.map(t => t.category))].sort();
 const rows = tools.map(t => {
   const s = states[t.id], m = summaryOf(t.id), r = recent(t.id);
   const free = m ? `${esc(m.summary)}${m.stale ? ' <span class="badge" title="source lines changed since verification">re-verify</span>' : ''}` : '<span class="muted">—</span>';
-  return `<tr><td><a href="/tools/${t.id}/">${esc(t.name)}</a></td><td>${esc(t.category)}</td><td>${free}</td><td data-v="${r || ''}">${r || '<span class="muted">none in 30d</span>'}</td><td data-v="${s.okAt || ''}">${ago(s.okAt)}</td><td>${status(s)}</td></tr>`;
+  return `<tr><td data-l="Tool"><a href="/tools/${t.id}/">${esc(t.name)}</a></td><td data-l="Category">${esc(t.category)}</td><td data-l="Free tier">${free}</td><td data-l="Changed" data-v="${r || ''}">${r || '<span class="muted">none in 30d</span>'}</td><td data-l="Checked" data-v="${s.okAt || ''}">${ago(s.okAt)}</td><td data-l="Status">${status(s)}</td></tr>`;
 }).join('');
-const home = `<p><strong>Know when your dev tools change pricing or cut free tiers.</strong> ${tools.length} SaaS tools checked daily; every change shown word-for-word with a source link.</p>
-<p><a class="cta" href="/feed.xml">Subscribe via RSS</a><a class="cta" href="${REPO}/subscription">Watch on GitHub</a><span class="muted">Last scrape: ${lastRun ? lastRun.slice(0, 16).replace('T', ' ') + ' UTC' : '—'} · ${okCount}/${tools.length} ok</span></p>
-<h2>Latest changes</h2>${changes.slice(0, 5).map(changeHtml).join('') || '<p class="muted">No confirmed changes in the last 30 days. A change is listed once it shows up on two consecutive daily checks.</p>'}
-<h2>Tools</h2><p><label for="q">Search tools</label><input id="q" type="search"> <input id="r" type="checkbox"> <label for="r">Changed in last 30 days</label> <label for="c">Category</label><select id="c"><option value="">all</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
- · Compare: ${cats.map(c => `<a href="/category/${slug(c)}/">${esc(c)}</a>`).join(', ')}</p>
-<table id="t"><caption>Free-tier summaries are hand-verified against the source lines; “—” means not verified yet (no automated guesses). Click a header to sort.</caption>
-<thead><tr><th scope="col" class="s">Tool</th><th scope="col" class="s">Category</th><th scope="col">Free tier (one line)</th><th scope="col" class="s">Changed</th><th scope="col" class="s">Checked</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table>
+const home = `<p class="lede">Know before your dev tools change pricing or cut free tiers.</p>
+<p class="sub">${tools.length} SaaS tools checked daily. Every change shown word for word, with the source link.</p>
+<p class="bar"><a class="cta" href="/feed.xml">Subscribe via RSS</a><a class="cta ghost" href="${REPO}/subscription">Watch on GitHub</a><span class="tick"><span class="dot"></span>Last scrape: ${lastRun ? lastRun.slice(0, 16).replace('T', ' ') + ' UTC' : '—'} · ${okCount}/${tools.length} ok</span></p>
+<h2>Latest changes</h2>${changes.slice(0, 5).map(changeHtml).join('') || '<div class="empty"><strong>Quiet so far.</strong><br>No confirmed changes in the last 30 days. A change is listed once it shows on two consecutive daily checks, so one-off page glitches never reach the feed.</div>'}
+<h2>Tools</h2><div class="filters"><label for="q">Search tools</label><input id="q" type="search"> <input id="r" type="checkbox"> <label for="r">Changed in last 30 days</label> <label for="c">Category</label><select id="c"><option value="">all</option>${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select>
+ <span class="muted">Compare:</span> ${cats.map(c => `<a href="/category/${slug(c)}/">${esc(c)}</a>`).join(' · ')}</div>
+<div class="hasc"><table id="t"><caption>Free-tier summaries are hand-verified against the source lines; “—” means not verified yet (no automated guesses). Click a header to sort.</caption>
+<thead><tr><th scope="col" class="s">Tool</th><th scope="col" class="s">Category</th><th scope="col">Free tier (one line)</th><th scope="col" class="s">Changed</th><th scope="col" class="s">Checked</th><th scope="col">Status</th></tr></thead><tbody>${rows}</tbody></table></div>
 <script>const r=document.getElementById('r'),q=document.getElementById('q'),c=document.getElementById('c'),b=document.querySelector('#t tbody'),rs=[...b.rows];
 function f(){rs.forEach(x=>{x.hidden=!(x.textContent.toLowerCase().includes(q.value.toLowerCase())&&(!c.value||x.cells[1].textContent===c.value)&&(!r.checked||x.cells[3].dataset.v))})}q.oninput=c.onchange=r.onchange=f;
 document.querySelectorAll('th.s').forEach((h,i)=>h.onclick=()=>{const d=h.dataset.d==='1'?-1:1;h.dataset.d=d;h.setAttribute('aria-sort',d>0?'ascending':'descending');rs.sort((a,z)=>{const x=a.cells[i].dataset.v??a.cells[i].textContent,y=z.cells[i].dataset.v??z.cells[i].textContent;return x.localeCompare(y)*d}).forEach(r=>b.append(r))})</script>`;
