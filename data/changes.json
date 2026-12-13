@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "id": "1116451a143eadae",
+  "tool": "render",
+  "detectedAt": "2026-12-13T15:47:57.168Z",
+  "url": "https://render.com/pricing",
+  "removed": [
+   "Start for free",
+   "Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting."
+  ],
+  "added": []
+ }
+]

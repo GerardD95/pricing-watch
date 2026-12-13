@@ -1,12 +1,10 @@
 {
- "checkedAt": "2026-12-13T15:44:00.630Z",
+ "checkedAt": "2026-12-13T15:47:57.168Z",
  "current": [
-  "Start for free",
-  "Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting.",
-  "Deploy for free",
   "$0/mo",
   "For teams deploying production-grade apps and agents. — $25/mo",
   "For teams that need advanced governance and compliance. — $499/mo",
+  "Deploy for free",
   "Connect your repo, and goDeploy up to 25 services5 GB of bandwidth includedSingle-service previewsGlobal regions & CDNCustom domainsFirewall & DDoS mitigationChat support",
   "5 GB of bandwidth included",
   "All Hobby features, plus:Unlimited users & services25 GB bandwidth includedFull-stack previewsHorizontal autoscalingIsolated environmentsOIDC authenticationAWS Private LinksWorkspace audit logs",
@@ -150,13 +148,11 @@
   "Why was I charged $1 after adding a credit card?",
   "A $1 USD transaction is performed as a credit security check to ensure your card details are correct and authorized. The charge is refunded after the transaction completes."
  ],
- "hash": "e200a8bc71483c71",
- "pending": {
-  "hash": "54b71698eb6afd11",
-  "firstSeen": "2026-12-13T15:44:00.630Z"
- },
+ "hash": "54b71698eb6afd11",
+ "pending": null,
  "status": "ok",
  "error": null,
- "okAt": "2026-12-13T15:44:00.630Z",
- "since": "2026-12-13T15:42:14.212Z"
+ "okAt": "2026-12-13T15:47:57.168Z",
+ "since": "2026-12-13T15:42:14.212Z",
+ "lastChange": "2026-12-13T15:47:57.168Z"
 }
