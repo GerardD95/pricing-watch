@@ -1,0 +1,182 @@
+[
+  {
+    "id": "vercel",
+    "name": "Vercel",
+    "category": "Hosting",
+    "url": "https://vercel.com/pricing"
+  },
+  {
+    "id": "netlify",
+    "name": "Netlify",
+    "category": "Hosting",
+    "url": "https://www.netlify.com/pricing/"
+  },
+  {
+    "id": "cloudflare-pages",
+    "name": "Cloudflare Pages (limits)",
+    "category": "Hosting",
+    "url": "https://developers.cloudflare.com/pages/platform/limits/"
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase",
+    "category": "Database",
+    "url": "https://supabase.com/pricing"
+  },
+  {
+    "id": "neon",
+    "name": "Neon",
+    "category": "Database",
+    "url": "https://neon.com/pricing"
+  },
+  {
+    "id": "render",
+    "name": "Render",
+    "category": "Hosting",
+    "url": "https://render.com/pricing"
+  },
+  {
+    "id": "fly",
+    "name": "Fly.io",
+    "category": "Hosting",
+    "url": "https://fly.io/docs/about/pricing/"
+  },
+  {
+    "id": "railway",
+    "name": "Railway",
+    "category": "Hosting",
+    "url": "https://railway.com/pricing"
+  },
+  {
+    "id": "resend",
+    "name": "Resend",
+    "category": "Email",
+    "url": "https://resend.com/pricing"
+  },
+  {
+    "id": "postmark",
+    "name": "Postmark",
+    "category": "Email",
+    "url": "https://postmarkapp.com/pricing"
+  },
+  {
+    "id": "mailgun",
+    "name": "Mailgun",
+    "category": "Email",
+    "url": "https://www.mailgun.com/pricing/"
+  },
+  {
+    "id": "clerk",
+    "name": "Clerk",
+    "category": "Auth",
+    "url": "https://clerk.com/pricing"
+  },
+  {
+    "id": "sentry",
+    "name": "Sentry",
+    "category": "Monitoring",
+    "url": "https://sentry.io/pricing/"
+  },
+  {
+    "id": "posthog",
+    "name": "PostHog",
+    "category": "Analytics",
+    "url": "https://posthog.com/pricing"
+  },
+  {
+    "id": "plausible",
+    "name": "Plausible",
+    "category": "Analytics",
+    "url": "https://plausible.io/#pricing"
+  },
+  {
+    "id": "algolia",
+    "name": "Algolia",
+    "category": "Search",
+    "url": "https://www.algolia.com/pricing/"
+  },
+  {
+    "id": "anthropic",
+    "name": "Anthropic",
+    "category": "AI API",
+    "url": "https://www.anthropic.com/pricing"
+  },
+  {
+    "id": "upstash",
+    "name": "Upstash",
+    "category": "Database",
+    "url": "https://upstash.com/pricing"
+  },
+  {
+    "id": "turso",
+    "name": "Turso",
+    "category": "Database",
+    "url": "https://turso.tech/pricing"
+  },
+  {
+    "id": "mongodb-atlas",
+    "name": "MongoDB Atlas",
+    "category": "Database",
+    "url": "https://www.mongodb.com/pricing"
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "category": "Dev platform",
+    "url": "https://github.com/pricing"
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "category": "Dev platform",
+    "url": "https://linear.app/pricing"
+  },
+  {
+    "id": "firebase",
+    "name": "Firebase",
+    "category": "Database",
+    "url": "https://firebase.google.com/pricing"
+  },
+  {
+    "id": "planetscale",
+    "name": "PlanetScale",
+    "category": "Database",
+    "url": "https://planetscale.com/pricing"
+  },
+  {
+    "id": "auth0",
+    "name": "Auth0",
+    "category": "Auth",
+    "url": "https://auth0.com/pricing"
+  },
+  {
+    "id": "heroku",
+    "name": "Heroku",
+    "category": "Hosting",
+    "url": "https://www.heroku.com/pricing"
+  },
+  {
+    "id": "digitalocean",
+    "name": "DigitalOcean",
+    "category": "Hosting",
+    "url": "https://www.digitalocean.com/pricing"
+  },
+  {
+    "id": "grafana",
+    "name": "Grafana",
+    "category": "Monitoring",
+    "url": "https://grafana.com/pricing/"
+  },
+  {
+    "id": "cloudflare-workers",
+    "name": "Cloudflare Workers",
+    "category": "Hosting",
+    "url": "https://developers.cloudflare.com/workers/platform/pricing/"
+  },
+  {
+    "id": "cursor",
+    "name": "Cursor",
+    "category": "Dev platform",
+    "url": "https://cursor.com/pricing"
+  }
+]

@@ -1,0 +1,38 @@
+Access more services and higher usage levels If eligible, get $300 in free credit No-cost usage from Spark plan included*
+Starting August 1, 2025 No-cost up to 10 GiB/month, then $0.20/GiB $0.15/GiB
+No-cost up to 5 GB Then $0.10/GB
+50K MAUs
+50 MAUs
+Stored data — 1 GiB total
+Network egress — 10 GiB/month
+20K writes/day
+Document reads — 50K reads/day
+20K deletes/day
+40K write units/day
+50K read units/day
+50K realtime update units/day
+No-cost up to 2M/month Then $0.40/million
+No-cost up to 5 GB/month Then $0.12/GB
+No-cost up to 120 min/day Then $0.003/min
+No-cost up to 5 GB Then $0.026/GB
+No-cost up to 1 GB/day Then $0.12/GB
+No-cost up to 20K/day Then $0.05/10K
+No-cost up to 50K/day Then $0.004/10K
+330 MiB/day during 3-month trial
+8,300K/day during 3-month trial
+No-cost up to 250K operations per month Then $0.90 per million operations
+starting as low as $9.37 / month
+Google Cloud pricing. — 10 GB
+No-cost up to 10 GB Then $0.026/GB
+Data transfer — 360 MB/day
+No-cost up to 360 MB/day Then $0.15/GB
+200K per database
+1 GB
+No-cost up to 1 GB Then $5/GB
+10 GB/month
+No-cost up to 360 MB/day (equivalent to ~10 GB/month)* Then $1/GB
+Up to 100,000 per day per project
+No-cost up to 60 min/day Then $1/device/hour
+No-cost up to 30 min/day Then $5/device/hour
+30 no-cost minutes per project, per month
+30 no-cost minutes per project, per month 15 cents for each additional minute
