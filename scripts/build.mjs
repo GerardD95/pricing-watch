@@ -5,6 +5,7 @@ import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const SITE = (process.env.SITE_URL || 'https://pricing-watch.pages.dev').replace(/\/$/, '');
+const BASE = new URL(SITE).pathname.replace(/\/$/, '');
 const tools = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/tools.json'), 'utf8'));
 const changesFile = path.join(ROOT, 'data/changes.json');
 const changes = (fs.existsSync(changesFile) ? JSON.parse(fs.readFileSync(changesFile, 'utf8')) : [])
@@ -25,13 +26,14 @@ table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid var(--bd
 ul{padding-left:1.1rem}li{overflow-wrap:anywhere}.d{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;list-style:none;padding:.1rem .4rem;margin:0}.d.add{background:var(--add)}.d.rm{background:var(--rm)}
 .muted{color:var(--mut);font-size:.875rem}.bad{color:#d1242f}nav a{margin-right:1rem}footer{margin-top:3rem;border-top:1px solid var(--bd);padding-top:1rem}
 input,select{font:inherit;padding:.3rem;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:4px}h1{font-size:1.3rem}h2{font-size:1.15rem}h3{font-size:1rem;margin:1rem 0 .3rem}`;
-const page = (title, body, p, desc = 'Dev tool pricing and free-tier limits, diffed daily. Verbatim lines, source-linked, RSS.') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+const rawPage = (title, body, p, desc = 'Dev tool pricing and free-tier limits, diffed daily. Verbatim lines, source-linked, RSS.') => `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${SITE}${p}">
 <link rel="alternate" type="application/rss+xml" title="Pricing changes" href="${SITE}/feed.xml"><style>${css}</style></head><body>
 <header><h1><a href="/" style="color:inherit;text-decoration:none">Pricing Watch</a></h1>
 <nav><a href="/">Tools</a><a href="/changes/">Changes</a><a href="/about/">Methodology</a><a href="/feed.xml">RSS</a></nav></header><main>${body}</main>
 <footer class="muted">Scraped; may be incomplete or stale — verify on the vendor's site. Not affiliated with any vendor. No ads, no affiliate links, no tracking. Open source: <a href="https://github.com/GerardD95/pricing-watch">GerardD95/pricing-watch</a>.</footer></body></html>`;
 
+const page = (...a) => rawPage(...a).replace(/href="\/(?!\/)/g, `href="${BASE}/`);
 const changeHtml = c => `<h3><a href="/tools/${c.tool}/">${esc(byId[c.tool]?.name || c.tool)}</a> <span class="muted">${day(c.detectedAt)} · <a href="${esc(c.url)}" rel="noopener">source</a></span></h3>
 <ul style="padding:0">${c.removed.map(l => `<li class="d rm">- ${esc(l)}</li>`).join('')}${c.added.map(l => `<li class="d add">+ ${esc(l)}</li>`).join('')}</ul>`;
 

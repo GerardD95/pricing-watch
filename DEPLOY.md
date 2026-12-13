@@ -1,6 +1,6 @@
 # Deploy to Cloudflare Pages (free tier)
 
-GitHub Pages is not used: its terms discourage commercial use.
+GitHub Pages is used as a temporary host until monetization starts (its terms discourage commercial use); migrate to Cloudflare Pages before any monetization.
 
 Option A (recommended, 5 min, needs the user's Cloudflare login):
 1. Create a free Cloudflare account at dash.cloudflare.com.
