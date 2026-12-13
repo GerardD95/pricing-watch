@@ -44,44 +44,64 @@ export function robotsAllows(groups, pathAndQuery, token = UA_TOKEN) {
   return best ? best.allow : true;
 }
 
-const BLOCK = 'p,li,h1,h2,h3,h4,h5,h6,td,th,tr,div,section,span,a,button,dt,dd,label,summary';
-const KEY = /(\$|€|£|\bfree\b|per month|\/\s?mo\b|\/month|\/user|\/seat|\/year|\b(GB|MB|TB|GiB|MiB)\b|\bmillion\b|\b\d+\s?[kKM]\b|requests?|invocations?|users?|MAU|seats?|projects?|events?|emails?|credits?|tokens?|minutes|hours|builds?|limit|unlimited|included)/i;
-const HAS_DIGIT_OR_FREE = /(\d|\bfree\b|unlimited)/i;
+const INLINE = new Set(['b', 'i', 'em', 'strong', 'code', 'sup', 'sub', 'small', 'u', 'mark', 'abbr', 'wbr', 'time']);
+const CTA = /^(are you|looking|introducing|start|deploy|get|try|sign|log|contact|book|talk|learn|view|see|request|read|explore|compare|download|create|join|buy|upgrade|choose|select|schedule|watch|take|build)\b/i;
+const AMOUNT = /[$€£]\s?\d/;
+const UNIT = /\d[\d,.]*\s?(k|m|b|g|t)?(b|ib)?\s?(\/\s?\w+\s)?\b(gb|mb|tb|gib|mib|requests?|req|invocations?|users?|mau|seats?|projects?|events?|emails?|credits?|tokens?|minutes?|mins?|hours?|builds?|databases?|rows?|apps?|members?|monitors?|workers?|functions?|domains?|sites?|calls?|messages?|records?|cpu|vcpu|ram|connections?)\b|\b\d+\s?(k|m|million|billion)\b|\bunlimited\b/i;
 
-// Visible text -> deduped lines.
+// Visible text -> deduped lines, splitting on every non-inline element boundary and <br>.
 export function extractLines(html) {
   const $ = cheerio.load(html);
   $('script,style,noscript,svg,iframe,template,nav,header,footer,[aria-hidden="true"]').remove();
+  let buf = '';
   const out = [];
-  // Leaf-ish elements only, to avoid duplicating text through ancestors.
-  $(BLOCK).each((_, el) => {
-    const $el = $(el);
-    if ($el.children(BLOCK).length) return;
-    const t = $el.text().replace(/\s+/g, ' ').trim();
-    if (t.length >= 2) out.push(t);
-  });
+  const flush = () => { const t = buf.replace(/\s+/g, ' ').trim(); if (t) out.push(t); buf = ''; };
+  const walk = node => {
+    if (node.type === 'text') { buf += node.data; return; }
+    if (node.type !== 'tag') return;
+    const brk = !INLINE.has(node.name);
+    if (brk || node.name === 'br') flush();
+    (node.children || []).forEach(walk);
+    if (brk) flush();
+  };
+  $('body').each((_, el) => walk(el));
+  flush();
+  // glue "/month", "per GB" style fragments to the previous line
+  const glued = [];
+  for (const l of out) {
+    if (glued.length && /^(\/|per\b|a month|billed|\+)/i.test(l) && l.length < 40) glued[glued.length - 1] += ' ' + l;
+    else glued.push(l);
+  }
   const seen = new Set();
-  return out.filter(l => (seen.has(l) ? false : (seen.add(l), true)));
+  return glued.filter(l => (seen.has(l) ? false : (seen.add(l), true)));
 }
 
-// Only price/limit-relevant lines; keeps the diff focused and low-noise.
-// Very short lines (e.g. "$20") get the preceding line as context (e.g. "Pro").
+export const isSignal = l => l.length <= 200 && !CTA.test(l) && (AMOUNT.test(l) || UNIT.test(l));
+
+// Only price/limit lines. Very short ones (e.g. "$20") get the preceding line as context (e.g. "Pro").
 export function keyLines(lines) {
   const out = [];
   lines.forEach((l, i) => {
-    if (l.length > 240 || !KEY.test(l) || !HAS_DIGIT_OR_FREE.test(l)) return;
+    if (!isSignal(l)) return;
     const prev = lines[i - 1];
-    out.push(l.length < 14 && prev && prev.length < 60 && !KEY.test(prev) ? `${prev} — ${l}` : l);
+    out.push(l.length < 14 && prev && prev.length < 60 && !CTA.test(prev) && !isSignal(prev) ? `${prev} — ${l}` : l);
   });
   return [...new Set(out)];
 }
 
-export const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
+export function lineType(l) {
+  if (AMOUNT.test(l)) return 'price';
+  if (UNIT.test(l)) return 'limit';
+  return 'other';
+}
 
 export function diffLines(oldL, newL) {
   const o = new Set(oldL), n = new Set(newL);
   return { removed: oldL.filter(l => !n.has(l)), added: newL.filter(l => !o.has(l)) };
 }
+
+export const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16);
+
 
 // A change is only confirmed once seen on two consecutive runs (filters A/B tests and flapping).
 export function step(state, newKey, now) {

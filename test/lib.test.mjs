@@ -27,3 +27,7 @@ test('change requires two consecutive observations', () => {
   assert.equal(r.event, 'changed');
   assert.deepEqual(r.diff, { removed: ['$10/mo'], added: ['$12/mo'] });
 });
+test('extract splits on br/li and drops CTAs', () => {
+  const l = keyLines(extractLines('<ul><li>25 GB bandwidth<br>Unlimited users</li><li>Start for free</li><li>$0.00016<span>/minute</span></li></ul>'));
+  assert.deepEqual(l, ['25 GB bandwidth', 'Unlimited users', '$0.00016 /minute']);
+});
