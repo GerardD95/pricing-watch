@@ -1,1 +1,20 @@
-[]
+[
+ {
+  "id": "4ee57df1fd08d2d7",
+  "tool": "fly",
+  "detectedAt": "2026-12-16T01:12:25.332Z",
+  "url": "https://fly.io/docs/about/pricing/",
+  "removed": [
+   ", with $5 of usage every month. Other organizations use Pay As You Go pricing. There’s no monthly platform fee; you pay for the resources and services you use."
+  ],
+  "added": [
+   ", with $5 of usage every month. Other organizations use Pay As You Go pricing, or move to a Team plan.",
+   "Free — $0",
+   "$5 of usage (with a card)",
+   "Personal org only: up to 3 Machines (no performance Machines), 3 Sprites, 5GB volumes, 1 member, Managed Postgres Developer plan only",
+   "Team — $250",
+   "$150 of usage",
+   "Free is for your personal organization. If you use more than the month’s $5, it moves to Pay As You Go automatically. See"
+  ]
+ }
+]
