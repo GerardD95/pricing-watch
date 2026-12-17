@@ -41,7 +41,6 @@ No-cost up to 100 GB/month
 No-cost up to 5K/month
 No-cost up to 50K/month
 SQL Connect — 330 MiB/day
-Operation count — 8,300K/day
 No-cost up to 250K operations per month
 Then $0.90 per million operations
 starting as low as $9.37 / month

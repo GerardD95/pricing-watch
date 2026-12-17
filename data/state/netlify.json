@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-16T15:58:50.288Z",
+ "checkedAt": "2026-12-17T11:41:20.691Z",
  "current": [
   "Netlify Unwrapped is live: ship a holiday app and compete for $10K in prizes.",
   "$0",
@@ -39,9 +39,12 @@
   "includes generous monthly credits, free production deploys, and unlimited team members for qualifying projects."
  ],
  "hash": "030b1c881254e2b2",
- "pending": null,
+ "pending": {
+  "hash": "10188632aa89c3aa",
+  "firstSeen": "2026-12-17T11:41:20.691Z"
+ },
  "status": "ok",
  "error": null,
- "okAt": "2026-12-16T15:58:50.288Z",
+ "okAt": "2026-12-17T11:41:20.691Z",
  "since": "2026-12-13T16:00:23.354Z"
 }

@@ -24,15 +24,15 @@ $0.006/GB in North America and Europe
 $0.015/GB in Asia Pacific, Oceania, and South America
 $0.050/GB in Africa and India
 $4/month (Developer) to $1,922/month (Performance)
-The Developer plan includes storage. On other plans, storage is $0.28/GB/month based on usage. See
+The Developer Postgres plan includes storage. On other plans, storage is $0.28/GB/month based on usage. See
 $29/month Standard; $199/month Premium; Enterprise starts at $2,500/month
-, with $5 of usage every month. Other organizations use Pay As You Go pricing, or move to a Team plan.
+, with $5 of usage every month. Other organizations use the Developer plan, or move to a Team plan.
 Free — $0
 $5 of usage (with a card)
 Personal org only: up to 3 Machines (no performance Machines), 3 Sprites, 5GB volumes, 1 member, Managed Postgres Developer plan only
 Team — $250
 $150 of usage
-Free is for your personal organization. If you use more than the month’s $5, it moves to Pay As You Go automatically. See
+Free is for your personal organization. If you use more than the month’s $5, it moves to Developer automatically. See
 One shared-cpu-1x 512MB Machine, running continuously — $3.69
 10GB volume — $1.50
 Managed Postgres, Developer plan, storage included — $4.00
