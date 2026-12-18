@@ -77,5 +77,39 @@
    "$22.50",
    "$45"
   ]
+ },
+ {
+  "id": "0e59920553d37936",
+  "tool": "netlify",
+  "detectedAt": "2026-12-18T11:20:16.625Z",
+  "url": "https://www.netlify.com/pricing/",
+  "removed": [],
+  "added": [
+   "3,000 credits/month",
+   "5,000 credits/month",
+   "$33/month",
+   "10,000 credits/month",
+   "$63/month",
+   "15,000 credits/month",
+   "$95/month",
+   "20,000 credits/month",
+   "$126/month"
+  ]
+ },
+ {
+  "id": "af0e71ce525c94b1",
+  "tool": "fly",
+  "detectedAt": "2026-12-18T11:20:16.625Z",
+  "url": "https://fly.io/docs/about/pricing/",
+  "removed": [
+   "The Developer plan includes storage. On other plans, storage is $0.28/GB/month based on usage. See",
+   ", with $5 of usage every month. Other organizations use Pay As You Go pricing, or move to a Team plan.",
+   "Free is for your personal organization. If you use more than the month’s $5, it moves to Pay As You Go automatically. See"
+  ],
+  "added": [
+   "The Developer Postgres plan includes storage. On other plans, storage is $0.28/GB/month based on usage. See",
+   ", with $5 of usage every month. Other organizations use the Developer plan, or move to a Team plan.",
+   "Free is for your personal organization. If you use more than the month’s $5, it moves to Developer automatically. See"
+  ]
  }
 ]

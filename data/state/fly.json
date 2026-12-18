@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T11:41:20.691Z",
+ "checkedAt": "2026-12-18T11:20:16.625Z",
  "current": [
   "Started Machine, shared-cpu-1x with 256MB RAM",
   "$2.19/month",
@@ -27,15 +27,15 @@
   "$0.015/GB in Asia Pacific, Oceania, and South America",
   "$0.050/GB in Africa and India",
   "$4/month (Developer) to $1,922/month (Performance)",
-  "The Developer plan includes storage. On other plans, storage is $0.28/GB/month based on usage. See",
+  "The Developer Postgres plan includes storage. On other plans, storage is $0.28/GB/month based on usage. See",
   "$29/month Standard; $199/month Premium; Enterprise starts at $2,500/month",
-  ", with $5 of usage every month. Other organizations use Pay As You Go pricing, or move to a Team plan.",
+  ", with $5 of usage every month. Other organizations use the Developer plan, or move to a Team plan.",
   "Free — $0",
   "$5 of usage (with a card)",
   "Personal org only: up to 3 Machines (no performance Machines), 3 Sprites, 5GB volumes, 1 member, Managed Postgres Developer plan only",
   "Team — $250",
   "$150 of usage",
-  "Free is for your personal organization. If you use more than the month’s $5, it moves to Pay As You Go automatically. See",
+  "Free is for your personal organization. If you use more than the month’s $5, it moves to Developer automatically. See",
   "One shared-cpu-1x 512MB Machine, running continuously — $3.69",
   "10GB volume — $1.50",
   "Managed Postgres, Developer plan, storage included — $4.00",
@@ -91,14 +91,11 @@
   "$0.050 per GB",
   "$0.005 per hour (~$3.60/month)"
  ],
- "hash": "8d146fef1930dc3c",
- "pending": {
-  "hash": "0d34671283e612e6",
-  "firstSeen": "2026-12-17T11:41:20.691Z"
- },
+ "hash": "0d34671283e612e6",
+ "pending": null,
  "status": "ok",
  "error": null,
- "okAt": "2026-12-17T11:41:20.691Z",
+ "okAt": "2026-12-18T11:20:16.625Z",
  "since": "2026-12-13T16:00:23.354Z",
- "lastChange": "2026-12-16T01:12:25.332Z"
+ "lastChange": "2026-12-18T11:20:16.625Z"
 }

@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-17T11:41:20.691Z",
+ "checkedAt": "2026-12-18T11:20:16.625Z",
  "current": [
   "Free — $0/hour",
   "Flex — $0.011/hour",
@@ -15,9 +15,12 @@
   "$50 in Atlas Credits"
  ],
  "hash": "418ededcadb928d4",
- "pending": null,
+ "pending": {
+  "hash": "b443519c149e75a4",
+  "firstSeen": "2026-12-18T11:20:16.625Z"
+ },
  "status": "ok",
  "error": null,
- "okAt": "2026-12-17T11:41:20.691Z",
+ "okAt": "2026-12-18T11:20:16.625Z",
  "since": "2026-12-13T16:00:23.354Z"
 }
