@@ -1,6 +1,13 @@
 Hobby — $0 /mo.
-Popular — $20 /mo.
+Holiday Bundle — $10
+Regular price — $25
+$5 Token Pass included (up to $100 in AI usage)
 $20 of included usage credit
+Use featured open models for $5 on Token Pass or $20 on Token Pass Plus per team, per month. No hosting subscription required.
+Monthly allowance — $5/mo
+Plus $20/mo
+GLM 5.3 — $100
+DeepSeek V4.1 Flash 1214 — $50
 1M / month included
 100 GB / month included
 1M allowed requests / month included
@@ -58,6 +65,8 @@ Workflow Storage Writes — 1 GB
 $0.50 per GB
 $0.50 per GB-month
 Starting at $0.60 per 1M
+$5 / team / month
+$20 / team / month
 $0.25 / million tokens + pass-through token cost
 500 requests / month included
 $3.00 per 1,000 requests

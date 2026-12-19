@@ -1,26 +1,24 @@
 {
- "checkedAt": "2026-12-18T11:20:16.625Z",
+ "checkedAt": "2026-12-19T10:47:22.292Z",
  "current": [
   "Free — $0/hour",
-  "Flex — $0.011/hour",
+  "Flex — $0.01/hour",
   "Up to $30/month",
   "Dedicated — $0.08/hour",
   "Starts at $56.94/month",
   "2GB to 768GB RAM",
   "PUBLIC PREVIEW — $0.09/hour",
   "Throughput: 1M + IOPS burst performance",
-  "MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default one hour.",
   "$500 in Atlas credits",
   "Free MongoDB certifications, valued at $150",
-  "$50 in Atlas Credits"
+  "$50 in Atlas Credits",
+  "MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default 1 hour."
  ],
- "hash": "418ededcadb928d4",
- "pending": {
-  "hash": "b443519c149e75a4",
-  "firstSeen": "2026-12-18T11:20:16.625Z"
- },
+ "hash": "b443519c149e75a4",
+ "pending": null,
  "status": "ok",
  "error": null,
- "okAt": "2026-12-18T11:20:16.625Z",
- "since": "2026-12-13T16:00:23.354Z"
+ "okAt": "2026-12-19T10:47:22.292Z",
+ "since": "2026-12-13T16:00:23.354Z",
+ "lastChange": "2026-12-19T10:47:22.292Z"
 }

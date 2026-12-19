@@ -111,5 +111,35 @@
    ", with $5 of usage every month. Other organizations use the Developer plan, or move to a Team plan.",
    "Free is for your personal organization. If you use more than the month’s $5, it moves to Developer automatically. See"
   ]
+ },
+ {
+  "id": "4966551f970d7afa",
+  "tool": "turso",
+  "detectedAt": "2026-12-19T10:47:22.292Z",
+  "url": "https://turso.tech/pricing",
+  "removed": [
+   "Developer — $4.99/month",
+   "Scaler — $24.92/month",
+   "Pro — $416.58/month"
+  ],
+  "added": [
+   "$4.99/month billed yearly",
+   "$24.92/month billed yearly",
+   "$416.58/month billed yearly"
+  ]
+ },
+ {
+  "id": "472e484bf7818ff1",
+  "tool": "mongodb-atlas",
+  "detectedAt": "2026-12-19T10:47:22.292Z",
+  "url": "https://www.mongodb.com/pricing",
+  "removed": [
+   "Flex — $0.011/hour",
+   "MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default one hour."
+  ],
+  "added": [
+   "Flex — $0.01/hour",
+   "MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default 1 hour."
+  ]
  }
 ]

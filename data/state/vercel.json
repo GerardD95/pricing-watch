@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18T11:20:16.625Z",
+ "checkedAt": "2026-12-19T10:47:22.292Z",
  "current": [
   "Hobby — $0 /mo.",
   "Popular — $20 /mo.",
@@ -100,9 +100,12 @@
   ". Pro plans have a $20 included credit to use across resources. Finally, check out our"
  ],
  "hash": "6b222908e29d5df8",
- "pending": null,
+ "pending": {
+  "hash": "48115b86beb8e114",
+  "firstSeen": "2026-12-19T10:47:22.292Z"
+ },
  "status": "ok",
  "error": null,
- "okAt": "2026-12-18T11:20:16.625Z",
+ "okAt": "2026-12-19T10:47:22.292Z",
  "since": "2026-12-13T16:00:23.354Z"
 }

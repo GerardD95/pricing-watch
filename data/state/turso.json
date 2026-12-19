@@ -1,23 +1,23 @@
 {
- "checkedAt": "2026-12-18T11:20:16.625Z",
+ "checkedAt": "2026-12-19T10:47:22.292Z",
  "current": [
   "Free — $0/month",
   "5GB — 500 Million",
   "10 Million",
-  "Developer — $4.99/month",
+  "$4.99/month billed yearly",
   "Save $1/month",
   "Unlimited",
   "9GB + $0.75 / GB",
   "2.5 Billion + $1 / Billion",
   "25 Million + $1 / Million",
   "10GB + $0.35 / GB",
-  "Scaler — $24.92/month",
+  "$24.92/month billed yearly",
   "Save $4.08/month",
   "24GB + $0.50 / GB",
   "100 Billion + $0.80 / Billion",
   "100 Million + $0.80 / Million",
   "24GB + $0.25 / GB",
-  "Pro — $416.58/month",
+  "$416.58/month billed yearly",
   "Save $82.42/month",
   "50GB + $0.45 / GB",
   "250 Billion + $0.75 / Billion",
@@ -26,13 +26,11 @@
   "50GB — 250 Billion",
   "250 Million"
  ],
- "hash": "ba98e6b0078eca27",
- "pending": {
-  "hash": "7dfdd815f5c0610f",
-  "firstSeen": "2026-12-18T11:20:16.625Z"
- },
+ "hash": "7dfdd815f5c0610f",
+ "pending": null,
  "status": "ok",
  "error": null,
- "okAt": "2026-12-18T11:20:16.625Z",
- "since": "2026-12-13T16:00:23.354Z"
+ "okAt": "2026-12-19T10:47:22.292Z",
+ "since": "2026-12-13T16:00:23.354Z",
+ "lastChange": "2026-12-19T10:47:22.292Z"
 }
