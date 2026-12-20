@@ -141,5 +141,45 @@
    "Flex — $0.01/hour",
    "MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default 1 hour."
   ]
+ },
+ {
+  "id": "3645d255e1884c11",
+  "tool": "vercel",
+  "detectedAt": "2026-12-20T10:50:45.939Z",
+  "url": "https://vercel.com/pricing",
+  "removed": [
+   "Popular — $20 /mo."
+  ],
+  "added": [
+   "Holiday Bundle — $10",
+   "Regular price — $25",
+   "$5 Token Pass included (up to $100 in AI usage)",
+   "Use featured open models for $5 on Token Pass or $20 on Token Pass Plus per team, per month. No hosting subscription required.",
+   "Monthly allowance — $5/mo",
+   "Plus $20/mo",
+   "GLM 5.3 — $100",
+   "DeepSeek V4.1 Flash 1214 — $50",
+   "$5 / team / month",
+   "$20 / team / month"
+  ]
+ },
+ {
+  "id": "f02a06549a2fff20",
+  "tool": "render",
+  "detectedAt": "2026-12-20T10:50:45.939Z",
+  "url": "https://render.com/pricing",
+  "removed": [
+   "Scale up to 8 CPU and 16 GB of RAM",
+   "New compute per minute — 128 GB RAM",
+   "$0.25 per GB"
+  ],
+  "added": [
+   "Up to 32 CPUs and 128 GB of RAM per sandbox",
+   "$0.608/hour for provisioned memory",
+   "$1.216/hour for provisioned memory",
+   "32c-64g — 128 GB RAM",
+   "$2.432/hour for provisioned memory",
+   "New compute per minute — $0.25 per GB"
+  ]
  }
 ]
