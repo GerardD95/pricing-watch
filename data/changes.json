@@ -181,5 +181,15 @@
    "$2.432/hour for provisioned memory",
    "New compute per minute — $0.25 per GB"
   ]
+ },
+ {
+  "id": "0394f3196a90d5bb",
+  "tool": "firebase",
+  "detectedAt": "2026-12-21T12:59:18.146Z",
+  "url": "https://firebase.google.com/pricing",
+  "removed": [
+   "Operation count — 8,300K/day"
+  ],
+  "added": []
  }
 ]
