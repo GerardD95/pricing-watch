@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-21T12:59:18.146Z",
+ "checkedAt": "2026-12-22T12:42:52.140Z",
  "current": [
   "Hobby — $0 /mo.",
   "Holiday Bundle — $10",
@@ -109,10 +109,13 @@
   ". Pro plans have a $20 included credit to use across resources. Finally, check out our"
  ],
  "hash": "48115b86beb8e114",
- "pending": null,
+ "pending": {
+  "hash": "9886404cde94f430",
+  "firstSeen": "2026-12-22T12:42:52.140Z"
+ },
  "status": "ok",
  "error": null,
- "okAt": "2026-12-21T12:59:18.146Z",
+ "okAt": "2026-12-22T12:42:52.140Z",
  "since": "2026-12-13T16:00:23.354Z",
  "lastChange": "2026-12-20T10:50:45.939Z"
 }

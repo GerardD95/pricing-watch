@@ -80,7 +80,7 @@ $0.0035 per CPU minute
 Unlimited Deployments
 10 GB included
 1 project included
-Preview Deployment Suffix — $100 / month
+Custom Domain Suffix — $100 / month
 1 — $20 / month
 Viewer seat — Unlimited
 Flags Explorer - Unlimited Overrides

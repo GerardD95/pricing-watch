@@ -24,10 +24,10 @@ $0.20 / MTok
 Write — $10 / MTok
 Input — $8 / MTok
 Output — $40 / MTok
-Daily driver for agentic coding and enterprise work — $5 / MTok
+Daily driver for complex coding and enterprise work — $5 / MTok
 $4 / MTok
 $20 / MTok
-High-performance model for coding and agents — $0.10 / MTok
+$0.10 / MTok
 $2.50 / MTok
 $2 / MTok
 Prompts ≤ 100K tokens
