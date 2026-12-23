@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-22T12:42:52.140Z",
+ "checkedAt": "2026-12-23T12:19:44.290Z",
  "current": [
   "$0",
   "Limited usage every 5 hours and every week*",
@@ -27,10 +27,10 @@
   "Write — $10 / MTok",
   "Input — $8 / MTok",
   "Output — $40 / MTok",
-  "Daily driver for agentic coding and enterprise work — $5 / MTok",
+  "Daily driver for complex coding and enterprise work — $5 / MTok",
   "$4 / MTok",
   "$20 / MTok",
-  "High-performance model for coding and agents — $0.10 / MTok",
+  "$0.10 / MTok",
   "$2.50 / MTok",
   "$2 / MTok",
   "Prompts ≤ 100K tokens",
@@ -55,13 +55,11 @@
   "$3 / MTok",
   "$15 / MTok"
  ],
- "hash": "b73fbbae617d6487",
- "pending": {
-  "hash": "54103f829af9ceed",
-  "firstSeen": "2026-12-22T12:42:52.140Z"
- },
+ "hash": "54103f829af9ceed",
+ "pending": null,
  "status": "ok",
  "error": null,
- "okAt": "2026-12-22T12:42:52.140Z",
- "since": "2026-12-13T16:00:23.354Z"
+ "okAt": "2026-12-23T12:19:44.290Z",
+ "since": "2026-12-13T16:00:23.354Z",
+ "lastChange": "2026-12-23T12:19:44.290Z"
 }

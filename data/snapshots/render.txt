@@ -111,7 +111,7 @@ $0.00810/minute
 $0.00694/minute
 $0.01042/minute
 $0.02315/minute
-Scale up to 8 CPU and 32 GB of RAM Billed on usage
+Up to 8 CPU and 32 GB of RAM per run Billed on usage
 Run state retention — for $0.25/GB
 CPU Price — Up to 1 CPU
 $0.05 / active GB hour

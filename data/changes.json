@@ -191,5 +191,31 @@
    "Operation count — 8,300K/day"
   ],
   "added": []
+ },
+ {
+  "id": "24e7137aaff0951f",
+  "tool": "vercel",
+  "detectedAt": "2026-12-23T12:19:44.290Z",
+  "url": "https://vercel.com/pricing",
+  "removed": [
+   "Preview Deployment Suffix — $100 / month"
+  ],
+  "added": [
+   "Custom Domain Suffix — $100 / month"
+  ]
+ },
+ {
+  "id": "bd3fbe5ca7fc4f1f",
+  "tool": "anthropic",
+  "detectedAt": "2026-12-23T12:19:44.290Z",
+  "url": "https://www.anthropic.com/pricing",
+  "removed": [
+   "Daily driver for agentic coding and enterprise work — $5 / MTok",
+   "High-performance model for coding and agents — $0.10 / MTok"
+  ],
+  "added": [
+   "Daily driver for complex coding and enterprise work — $5 / MTok",
+   "$0.10 / MTok"
+  ]
  }
 ]
