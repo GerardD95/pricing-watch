@@ -44,14 +44,14 @@ $1500/month +$750/region
 20 TB
 Max commands/sec — 10 MB
 100 MB
-200 MB
+15,000 — 200 MB
 20 MB
 300 MB
-30 MB
+25,000 — 30 MB
 400 MB
-50 MB
+30,000 — 50 MB
 500 MB
-16,000 — 75 MB
+40,000 — 75 MB
 Commands: $0.20 per 100K commands
 Storage: $0.25 per GB, counted on every replica
 Bandwidth: Free up to 200 GB/month, then $0.03/GB

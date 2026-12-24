@@ -53,6 +53,7 @@ $0.12
 10GB cross-region private network data from sin at $0.015/GB (assumed)
 $0.15
 $27.20
+You don’t need a credit card to start. A new account gets $1 of one-time credit that expires after 7 days. To keep going after that, and to get $5 of usage every month on the
 Fixed sizes, from $5 to $2,000
 Any whole-dollar amount from $100 to $50,000
 $168/year for $20/month of usage
