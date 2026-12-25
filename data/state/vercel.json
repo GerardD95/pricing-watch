@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T12:28:43.449Z",
+ "checkedAt": "2026-12-25T12:14:17.758Z",
  "current": [
   "Hobby — $0 /mo.",
   "Holiday Bundle — $10",
@@ -110,12 +110,12 @@
  ],
  "hash": "9886404cde94f430",
  "pending": {
-  "hash": "7770e89c46b52a6f",
-  "firstSeen": "2026-12-24T12:28:43.449Z"
+  "hash": "429a2b9c6d004214",
+  "firstSeen": "2026-12-25T12:14:17.758Z"
  },
  "status": "ok",
  "error": null,
- "okAt": "2026-12-24T12:28:43.449Z",
+ "okAt": "2026-12-25T12:14:17.758Z",
  "since": "2026-12-13T16:00:23.354Z",
  "lastChange": "2026-12-23T12:19:44.290Z"
 }

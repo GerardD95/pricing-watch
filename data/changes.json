@@ -217,5 +217,46 @@
    "Daily driver for complex coding and enterprise work — $5 / MTok",
    "$0.10 / MTok"
   ]
+ },
+ {
+  "id": "d07fa4dda9991f6c",
+  "tool": "render",
+  "detectedAt": "2026-12-25T12:14:17.758Z",
+  "url": "https://render.com/pricing",
+  "removed": [
+   "Scale up to 8 CPU and 32 GB of RAM"
+  ],
+  "added": [
+   "Happy holidays! New customers get $15 in Render credits.",
+   "Up to 8 CPU and 32 GB of RAM per run"
+  ]
+ },
+ {
+  "id": "cd775c332d534050",
+  "tool": "fly",
+  "detectedAt": "2026-12-25T12:14:17.758Z",
+  "url": "https://fly.io/docs/about/pricing/",
+  "removed": [],
+  "added": [
+   "You don’t need a credit card to start. A new account gets $1 of one-time credit that expires after 7 days. To keep going after that, and to get $5 of usage every month on the"
+  ]
+ },
+ {
+  "id": "3bdb748f50f7d024",
+  "tool": "upstash",
+  "detectedAt": "2026-12-25T12:14:17.758Z",
+  "url": "https://upstash.com/pricing",
+  "removed": [
+   "200 MB",
+   "30 MB",
+   "50 MB",
+   "16,000 — 75 MB"
+  ],
+  "added": [
+   "15,000 — 200 MB",
+   "25,000 — 30 MB",
+   "30,000 — 50 MB",
+   "40,000 — 75 MB"
+  ]
  }
 ]

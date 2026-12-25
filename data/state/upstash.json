@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T12:28:43.449Z",
+ "checkedAt": "2026-12-25T12:14:17.758Z",
  "current": [
   "Free — $0",
   "Data Size — 250 MB",
@@ -47,14 +47,14 @@
   "20 TB",
   "Max commands/sec — 10 MB",
   "100 MB",
-  "200 MB",
+  "15,000 — 200 MB",
   "20 MB",
   "300 MB",
-  "30 MB",
+  "25,000 — 30 MB",
   "400 MB",
-  "50 MB",
+  "30,000 — 50 MB",
   "500 MB",
-  "16,000 — 75 MB",
+  "40,000 — 75 MB",
   "Commands: $0.20 per 100K commands",
   "Storage: $0.25 per GB, counted on every replica",
   "Bandwidth: Free up to 200 GB/month, then $0.03/GB",
@@ -62,13 +62,11 @@
   "Max request size: 10 MB",
   "Max record size: 100 MB"
  ],
- "hash": "e95e8b542ed780c2",
- "pending": {
-  "hash": "b77f9cb07d3035c6",
-  "firstSeen": "2026-12-24T12:28:43.449Z"
- },
+ "hash": "b77f9cb07d3035c6",
+ "pending": null,
  "status": "ok",
  "error": null,
- "okAt": "2026-12-24T12:28:43.449Z",
- "since": "2026-12-13T16:00:23.354Z"
+ "okAt": "2026-12-25T12:14:17.758Z",
+ "since": "2026-12-13T16:00:23.354Z",
+ "lastChange": "2026-12-25T12:14:17.758Z"
 }

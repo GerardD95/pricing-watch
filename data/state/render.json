@@ -1,6 +1,7 @@
 {
- "checkedAt": "2026-12-24T12:28:43.449Z",
+ "checkedAt": "2026-12-25T12:14:17.758Z",
  "current": [
+  "Happy holidays! New customers get $15 in Render credits.",
   "$0/mo + compute",
   "$25/mo + compute",
   "$499/mo + compute",
@@ -126,7 +127,7 @@
   "$0.00694/minute",
   "$0.01042/minute",
   "$0.02315/minute",
-  "Scale up to 8 CPU and 32 GB of RAM",
+  "Up to 8 CPU and 32 GB of RAM per run",
   "Run state retention — for $0.25/GB",
   "on request — Up to 1 CPU",
   "$0.20 / active CPU hour",
@@ -174,14 +175,11 @@
   "Why was I charged $1 after adding a credit card?",
   "A $1 USD transaction is performed as a credit security check to ensure your card details are correct and authorized. The charge is refunded after the transaction completes."
  ],
- "hash": "688d7046b1510cd1",
- "pending": {
-  "hash": "2dcf4d2b33a9fa78",
-  "firstSeen": "2026-12-24T12:28:43.449Z"
- },
+ "hash": "2dcf4d2b33a9fa78",
+ "pending": null,
  "status": "ok",
  "error": null,
- "okAt": "2026-12-24T12:28:43.449Z",
+ "okAt": "2026-12-25T12:14:17.758Z",
  "since": "2026-12-13T16:00:23.354Z",
- "lastChange": "2026-12-20T10:50:45.939Z"
+ "lastChange": "2026-12-25T12:14:17.758Z"
 }

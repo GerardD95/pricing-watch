@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-24T12:28:43.449Z",
+ "checkedAt": "2026-12-25T12:14:17.758Z",
  "current": [
   "Started Machine, shared-cpu-1x with 256MB RAM",
   "$2.19/month",
@@ -56,6 +56,7 @@
   "10GB cross-region private network data from sin at $0.015/GB (assumed)",
   "$0.15",
   "$27.20",
+  "You don’t need a credit card to start. A new account gets $1 of one-time credit that expires after 7 days. To keep going after that, and to get $5 of usage every month on the",
   "Fixed sizes, from $5 to $2,000",
   "Any whole-dollar amount from $100 to $50,000",
   "$168/year for $20/month of usage",
@@ -91,14 +92,11 @@
   "$0.050 per GB",
   "$0.005 per hour (~$3.60/month)"
  ],
- "hash": "0d34671283e612e6",
- "pending": {
-  "hash": "ee6f1da97ddf5891",
-  "firstSeen": "2026-12-24T12:28:43.449Z"
- },
+ "hash": "ee6f1da97ddf5891",
+ "pending": null,
  "status": "ok",
  "error": null,
- "okAt": "2026-12-24T12:28:43.449Z",
+ "okAt": "2026-12-25T12:14:17.758Z",
  "since": "2026-12-13T16:00:23.354Z",
- "lastChange": "2026-12-18T11:20:16.625Z"
+ "lastChange": "2026-12-25T12:14:17.758Z"
 }
