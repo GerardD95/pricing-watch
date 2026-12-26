@@ -258,5 +258,22 @@
    "30,000 — 50 MB",
    "40,000 — 75 MB"
   ]
+ },
+ {
+  "id": "7d8b41de02333d3d",
+  "tool": "vercel",
+  "detectedAt": "2026-12-26T11:41:23.630Z",
+  "url": "https://vercel.com/pricing",
+  "removed": [
+   "Use featured open models for $5 on Token Pass or $20 on Token Pass Plus per team, per month. No hosting subscription required.",
+   "Monthly allowance — $5/mo",
+   "DeepSeek V4.1 Flash 1214 — $50"
+  ],
+  "added": [
+   "Use featured open models on Token Pass for $5/team/month. Double your allowance and remove the 5-hour usage limit with Token Pass Plus for $20/team/month. No hosting subscription required.",
+   "Includes a 5-hour usage limit — $5/mo",
+   "GLM 5.4 — $75",
+   ", worth $50 if all spent off-peak or $100 if all spent on-peak ($100/$200 on Plus)."
+  ]
  }
 ]
