@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-29T13:32:40.791Z",
+ "checkedAt": "2026-12-30T12:51:21.877Z",
  "current": [
   "If eligible, get $300 in free credit",
   "No-cost up to 10 GiB/month, then",
@@ -71,12 +71,12 @@
  ],
  "hash": "d7eeefcadcd9b415",
  "pending": {
-  "hash": "965364f114b1c765",
-  "firstSeen": "2026-12-29T13:32:40.791Z"
+  "hash": "ce6f075977463bff",
+  "firstSeen": "2026-12-30T12:51:21.877Z"
  },
  "status": "ok",
  "error": null,
- "okAt": "2026-12-29T13:32:40.791Z",
+ "okAt": "2026-12-30T12:51:21.877Z",
  "since": "2026-12-13T16:00:23.354Z",
  "lastChange": "2026-12-21T12:59:18.146Z"
 }
